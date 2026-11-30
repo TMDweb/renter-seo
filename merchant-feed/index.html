@@ -11,11 +11,11 @@
 <div class="page">
   <header class="doc-header">
     <a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a>
-    <p class="kicker">Renter × TMD · Dev ticket · checked live Nov 22, 2026</p>
+    <p class="kicker">Renter × TMD · Dev ticket · checked live Nov 30, 2026</p>
   </header>
   <div class="doc-body">
       <h1>Merchant feed: three fixes</h1>
-      <div class="statusbar"><span class="pill progress">FULL, FILES 28 AND 29 REGISTERED, FIX 2 OPEN</span><span class="txt">Checked Nov 22, 2026, 09:44 Riyadh time: the site lists 1,425 products (31 more than Nov 15), and the feed carries all of them, each in one file only. Files 1 to 28 hold 50 each and <a href="https://renter.net/merchant-feed-29.xml">file 29</a> holds the last 25. Files 30 to 36 are empty. On Nov 22 at 10:01 and 10:02 Saiaf registered <a href="https://renter.net/merchant-feed-28.xml">file 28</a> and file 29 in Merchant Center (Fix 3 done). Still open: the empty-file guard (Fix 2), stale files (files 28 and 29 served an old copy one minute before the full fetch), and the same 16 products at 0 SAR.</span></div>
+      <div class="statusbar"><span class="pill progress">FULL, FILE 30 TO REGISTER, FIX 2 OPEN</span><span class="txt">Checked Nov 30, 2026, 14:35 Riyadh time: the site lists 1,471 products (45 more than Nov 22), and the feed carries all of them. Files 1 to 29 hold 50 each and <a href="https://renter.net/merchant-feed-30.xml">file 30</a> holds the last 21. Files 31 to 36 are empty. File 30 is new, so it must be registered in Merchant Center (Saiaf); until then its 21 products reach no registered file. Stale files again: on the first read, <a href="https://renter.net/merchant-feed-29.xml">file 29</a> still served 6 products that were also in file 30, and the 6 newest products were in no file. A second read a few minutes later was correct. Still open: the empty-file guard (Fix 2), stale files (dev team), and 16 products at 0 SAR.</span></div>
       <p class="lede">State verified <strong>Nov 22, 2026</strong>: the feed holds all 1,425 products in the <a href="https://renter.net/sitemap/ar/products.xml">product sitemap</a>, descriptions are clean text (no <code>&amp;nbsp;</code> or other codes), and <code>g:condition</code> is set on every item. Fix 1 is done, Fix 2 is open, and Fix 3 is done: files 1 to 29 are all registered. Change ONE feed first (feed-1), back up before changing, and ping Saiaf to test it in Merchant Center before rolling out to all 24; the feed system is unified, so a bad change hits everything at once.</p>
 
       <h2 id="f1">Fix 1: include ALL product photos (done, checked Nov 1)</h2>

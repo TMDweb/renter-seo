@@ -11,11 +11,11 @@
 <div class="page">
   <header class="doc-header">
     <a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a>
-    <p class="kicker">Renter × TMD · From the Oct 11 meeting · checked live Nov 22, 2026</p>
+    <p class="kicker">Renter × TMD · From the Oct 11 meeting · checked live Nov 30, 2026</p>
   </header>
   <div class="doc-body">
       <h1>Blog API document: SEO additions for Jan</h1>
-      <div class="statusbar"><span class="pill done">DELIVERED OCT 13</span><span class="txt">Checked live Nov 22, 2026 on the <a href="https://admin-production.renter.net/api/v1/blog/posts?locale=ar">production API</a>: 8 posts in Arabic and 8 in <a href="https://admin-production.renter.net/api/v1/blog/posts?locale=en">English</a>. No new post since Nov 13. The Dyna post now has <code>en_published: true</code>, and its English page answers 200. The <code>renter-team</code> author has the right name and bio per language, and <code>modified_time</code> is the same as or later than <code>published_time</code> on all 16 post and language pairs. Still open with Jan: <code>related_products[].price_label</code> is <code>null</code> on all 50 related products of the 7 posts that have them (25 in Arabic, 25 in English). Future posts opening by direct link was not retested: no future post was in the API on Nov 22.</span></div>
+      <div class="statusbar"><span class="pill done">DELIVERED OCT 13</span><span class="txt">Checked live Nov 30, 2026 on the <a href="https://admin-production.renter.net/api/v1/blog/posts?locale=ar">production API</a>: 12 posts in Arabic and 11 in <a href="https://admin-production.renter.net/api/v1/blog/posts?locale=en">English</a> (8 and 8 on Nov 22). New since Nov 22: <code>bus-rental-prices</code>, <code>trailer-tipper-flatbed-guide</code> and <code>man-lift-scissor-lift-rental</code> in both languages, and <code>bobcat-vs-loader-vs-excavator</code> in Arabic only. Still open with Jan: <code>related_products[].price_label</code> is <code>null</code> on all 74 related products (39 in Arabic, 35 in English). All 74 product links answer 200. Nov 22 meeting: Jan adds the price to the related products API, then Paulo shows it on the cards. The author API still ignores <code>page</code> and <code>per_page</code>.</span></div>
       <div class="inshort">
         <h2>In short</h2>
         <dl>
