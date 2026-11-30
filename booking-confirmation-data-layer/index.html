@@ -16,7 +16,7 @@
   <div class="doc-body">
 
     <h1>Developer action: expose confirmed bookings to GTM</h1>
-      <div class="statusbar"><span class="pill progress">LAST CHECK PENDING</span><span class="txt">Checked Nov 30, 2026: nothing left to build. The live <a href="https://www.googletagmanager.com/gtm.js?id=GTM-WXTFBJCJ">Tag Manager container</a> is still version 21 and still has the <code>booking_confirmed</code> trigger. It sends the GA4 event <code>verified_conversion</code> with <code>transaction_id</code>, <code>value</code> and <code>currency</code>. <code>/ar/payment/</code> still answers 307 to the home page. Not re-checked Nov 30: the site push (it needs a login and a real booking) and the GA4 event list. Last GA4 read, Nov 22: no <code>verified_conversion</code> in the last 28 days. Nov 22 meeting: Saiaf fixes the booking event in GA4 this week.</span></div>
+      <div class="statusbar"><span class="pill progress">LAST CHECK PENDING</span><span class="txt">Checked Nov 30, 2026: nothing left to build. The live <a href="https://www.googletagmanager.com/gtm.js?id=GTM-WXTFBJCJ">Tag Manager container</a> is still version 21 and still has the <code>booking_confirmed</code> trigger. It sends the GA4 event <code>verified_conversion</code> with <code>transaction_id</code>, <code>value</code> and <code>currency</code>. <code>/ar/payment/</code> still answers 307 to the home page. Not re-checked Nov 30: the site push (it needs a login and a real booking) and the GA4 event list. Last GA4 read, Nov 22: no <code>verified_conversion</code> in the last 28 days. Nov 22 meeting: Saiaf fixes the booking event in GA4 this week. Nov 30: <a href="#lessor-tracking">Part 2</a> added, the lessor export and 3 new events asked on Nov 25.</span></div>
     <p class="muted">The <code>/ar/payment/</code> trigger is still invalid, because that URL is not a real page (on Nov 22 it answers 307 to the home page). Checked Nov 22 in the GTM workspace: version 21 still has the trigger "PV - Booking Confirmed Payment Page" (Page Path matches <code>^/(ar|en)/payment/?$</code>) on 1 tag. Because that URL redirects to the home page, this trigger never fires. The <code>booking_confirmed</code> custom event trigger is the one that counts.</p>
 
     <div class="rule">
@@ -47,7 +47,70 @@ window.dataLayer.push({
       <li>Failed test: zero events.</li>
       <li>Refresh/back: no duplicate event.</li>
     </ul>
-  
+
+    <h2 id="lessor-tracking">Part 2: lessor sign-ups and first listings (asked Nov 25)</h2>
+    <p>Saiaf asked Paulo and Kim for this in Slack #renter-seo on Nov 25. It has two parts: a one-time export, and 3 new events on the site and in the apps.</p>
+
+    <h3>A. One-time database export (Paulo)</h3>
+    <p>One row per day, from Nov 1, 2026 to the day of the export. A CSV or a sheet is fine. Columns:</p>
+    <ul>
+      <li><code>date</code> (YYYY-MM-DD, Riyadh time)</li>
+      <li><code>new_lessor_signups</code>: new accounts that signed up as lessors</li>
+      <li><code>lessor_switches</code>: existing renter accounts that switched to lessor</li>
+      <li><code>new_lessors_total</code>: the sum of the two columns above</li>
+      <li><code>first_listings</code>: listings published that day that are the lessor's first listing</li>
+      <li><code>platform</code> split if the database has it: <code>web</code>, <code>ios</code>, <code>android</code></li>
+    </ul>
+
+    <h3>B. Three dataLayer events (Paulo on the site, Kim in the apps)</h3>
+    <div class="rule">
+      Push each event only after the backend confirms success. Never on a button click, on page load, or on a failed request.
+    </div>
+
+    <p><strong>1. sign_up</strong> fires once, when the backend confirms a new account was created.</p>
+    <pre><code>window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+  event: "sign_up",
+  method: "phone",          // "phone", "email", "google" or "apple"
+  account_type: "lessor",   // "lessor" or "renter"
+  platform: "web"           // "web", "ios" or "android"
+});</code></pre>
+
+    <p><strong>2. lessor_activated</strong> fires once per account, when the backend confirms the account is a lessor: at a new lessor sign-up, or when a renter account switches to lessor.</p>
+    <pre><code>window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+  event: "lessor_activated",
+  source: "signup",         // "signup" or "switch"
+  has_iban: false,          // true if the lessor already saved an IBAN
+  platform: "web"           // "web", "ios" or "android"
+});</code></pre>
+
+    <p><strong>3. listing_published</strong> fires once per listing, when the backend confirms the listing is published (not at save as draft).</p>
+    <pre><code>window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+  event: "listing_published",
+  item_id: String(listing.id),
+  item_category: listing.category_slug,
+  is_first_listing: true,   // true only for the lessor's first published listing
+  has_iban: true,
+  platform: "web"           // "web", "ios" or "android"
+});</code></pre>
+
+    <p>In the apps (Kim): send the same 3 event names with the same parameters to Firebase Analytics (GA4), at the same moments. Set <code>platform</code> to <code>ios</code> or <code>android</code>.</p>
+    <p>TMD then adds the 3 GTM triggers and GA4 tags in <a href="https://www.googletagmanager.com/gtm.js?id=GTM-WXTFBJCJ">GTM-WXTFBJCJ</a>, sending to GA4 <code>G-F246ZT78HF</code>.</p>
+
+    <h2>Done when (Part 2)</h2>
+    <p>Part 2 is done when all of these are true:</p>
+    <ul>
+      <li>The export from Nov 1 is shared with Saiaf, one row per day, with the columns above.</li>
+      <li>Test sign-up as a lessor on the site: one <code>sign_up</code> and one <code>lessor_activated</code> with <code>source: "signup"</code>.</li>
+      <li>Test switch from renter to lessor: one <code>lessor_activated</code> with <code>source: "switch"</code>, and no <code>sign_up</code>.</li>
+      <li>Test first listing: one <code>listing_published</code> with <code>is_first_listing: true</code>. The second listing sends <code>false</code>.</li>
+      <li>A failed sign-up, a draft listing, or a refresh sends zero events.</li>
+      <li>The same 3 events show in GA4 DebugView from the iOS and Android apps, with the right <code>platform</code>.</li>
+      <li>Then tell Saiaf. TMD checks each event live in GTM preview and GA4 DebugView.</li>
+    </ul>
+
       <p><a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a></p>
   </div>
 </div>
