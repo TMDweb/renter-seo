@@ -15,7 +15,7 @@
   </header>
   <div class="doc-body">
       <h1>Review pages need a canonical</h1>
-      <div class="statusbar"><span class="pill open">OPEN</span><span class="txt">Checked Dec 1. The new review pages have no canonical. Google can index them as copies of the product page.</span></div>
+      <div class="statusbar"><span class="pill done">FIXED DEC 1</span><span class="txt">Paulo pushed the fix on Dec 1. We checked it live the same day: every review page now points to its product page, and a product that does not exist shows a 404. One small item is left: English review pages use the Arabic product name in the title.</span></div>
 
       <div class="inshort">
         <h2>In short</h2>
@@ -28,7 +28,20 @@
         </dl>
       </div>
 
-      <h2 id="now">What we see today</h2>
+      <h2 id="after">After the fix, Dec 1</h2>
+      <div class="tablebox"><table>
+        <thead><tr><th>Check</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Canonical to the product page</td><td>Yes, on 1446, 1587 and 203, in Arabic and English, and on <code>?page=2</code></td></tr>
+          <tr><td>Title</td><td>Yes. Arabic: "تقييمات مايكروفون لاسلكي". English: "مايكروفون لاسلكي reviews", with the Arabic name (small item left)</td></tr>
+          <tr><td>Wrong slug, for example <code>/ar/product/1446/wrong-slug/reviews/</code></td><td>Redirects to the right address</td></tr>
+          <tr><td>Product that does not exist</td><td>404, in Arabic and English</td></tr>
+          <tr><td>Review pages in the sitemap</td><td>0 (correct)</td></tr>
+        </tbody>
+      </table></div>
+      <p>Small item left: on English review pages, use the English product name in the title, as the English product page does ("Wireless microphone").</p>
+
+      <h2 id="now">Before the fix</h2>
       <div class="tablebox"><table>
         <thead><tr><th></th><th><a href="https://renter.net/ar/product/1446/maykrwfwn-laslky/">Product page</a></th><th><a href="https://renter.net/ar/product/1446/maykrwfwn-laslky/reviews/">Review page</a></th></tr></thead>
         <tbody>

@@ -72,7 +72,7 @@
       <div class="tablebox"><table class="board">
         <thead><tr><th>#</th><th>Issue</th><th>Status</th><th>Owner</th><th>Details</th></tr></thead>
                 <tbody>
-          <tr><td>18</td><td><a href="#i18">Review pages need a canonical (new Dec 1)</a></td><td><span class="pill open">OPEN</span></td><td>Paulo, Jan</td><td><a href="../review-pages/">ticket</a></td></tr>
+          <tr><td>18</td><td><a href="#i18">Review pages need a canonical</a></td><td><span class="pill done">FIXED DEC 1</span></td><td>Paulo, Jan</td><td><a href="../review-pages/">ticket</a></td></tr>
           <tr><td>17</td><td><a href="#i17">Merchant sign-up and lessor onboarding (Nov 9 plan)</a></td><td><span class="pill progress">LANDING LIVE, POPUPS OPEN</span></td><td>Paulo, Kim; Saiaf (text, mockup, tutorial)</td><td><a href="../signup-ux/">sign-up UX</a> · <a href="https://tmd.sa/renter/lessor-landing/d1/2026-11-15/">landing mockup</a> · <a href="https://tmd.sa/renter/lessor-landing/d1/2026-11-15/popups.html">popup text</a></td></tr>
           <tr><td>15</td><td><a href="#i15">Found while writing blog articles (Oct 30): 15a, 15c, 15d open; 15b done</a></td><td><span class="pill open">3 OF 4 OPEN</span></td><td>Jan, Paulo; Mr. Mohamed (15d)</td><td><a href="#i15a">15a</a> · <a href="#i15b">15b</a> · <a href="#i15c">15c</a> · <a href="#i15d">15d</a> · <a href="../duplicate-listings/">duplicate sheet</a></td></tr>
           <tr><td>5</td><td><a href="#i5">Product schema: one field left, the main price</a></td><td><span class="pill done">PRICE FIXED ON ALL 62</span></td><td>Dev team</td><td><a href="../product-schema/">ticket</a> · <a href="../price-fix-list/">price list</a></td></tr>
@@ -95,11 +95,12 @@
 
       <div class="issue" id="i18">
         <h3>18 · Review pages need a canonical</h3>
-        <div class="meta"><span class="pill open">OPEN</span><span>Owner: Paulo, Jan</span><span><a href="../review-pages/">Ticket with code</a></span></div>
+        <div class="meta"><span class="pill done">FIXED DEC 1</span><span>Owner: Paulo, Jan</span><span><a href="../review-pages/">Ticket with code</a></span></div>
         <dl>
           <dt>Problem</dt><dd>The new review pages, for example <a href="https://renter.net/ar/product/1446/maykrwfwn-laslky/reviews/">/ar/product/1446/.../reviews/</a>, have no canonical, title or robots tag. A product that does not exist still shows a review page with a 200.</dd>
           <dt>Fix</dt><dd>Keep the pages. Add a canonical to the product page. Show a 404 for a missing product.</dd>
-          <dt>Checked Dec 1</dt><dd>Seen on product 1446, Arabic and English. Review pages are not in the sitemap (correct).</dd>
+          <dt>Fixed Dec 1</dt><dd>Paulo pushed the fix. Checked live: review pages point to their product page (1446, 1587, 203, Arabic and English), and a missing product shows a 404. Small item left: English review titles use the Arabic product name.</dd>
+          <dt>Found Dec 1</dt><dd>Seen on product 1446, Arabic and English. Review pages are not in the sitemap (correct).</dd>
         </dl>
       </div>
 
