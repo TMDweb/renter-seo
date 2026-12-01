@@ -72,6 +72,7 @@
       <div class="tablebox"><table class="board">
         <thead><tr><th>#</th><th>Issue</th><th>Status</th><th>Owner</th><th>Details</th></tr></thead>
                 <tbody>
+          <tr><td>18</td><td><a href="#i18">Product review pages: no canonical (new Dec 1)</a></td><td><span class="pill open">OPEN</span></td><td>Dev team</td><td><a href="../review-pages/">ticket</a></td></tr>
           <tr><td>17</td><td><a href="#i17">Merchant sign-up and lessor onboarding (Nov 9 plan)</a></td><td><span class="pill progress">LANDING LIVE, POPUPS OPEN</span></td><td>Paulo, Kim; Saiaf (text, mockup, tutorial)</td><td><a href="../signup-ux/">sign-up UX</a> · <a href="https://tmd.sa/renter/lessor-landing/d1/2026-11-15/">landing mockup</a> · <a href="https://tmd.sa/renter/lessor-landing/d1/2026-11-15/popups.html">popup text</a></td></tr>
           <tr><td>15</td><td><a href="#i15">Found while writing blog articles (Oct 30): 15a, 15c, 15d open; 15b done</a></td><td><span class="pill open">3 OF 4 OPEN</span></td><td>Jan, Paulo; Mr. Mohamed (15d)</td><td><a href="#i15a">15a</a> · <a href="#i15b">15b</a> · <a href="#i15c">15c</a> · <a href="#i15d">15d</a> · <a href="../duplicate-listings/">duplicate sheet</a></td></tr>
           <tr><td>5</td><td><a href="#i5">Product schema: one field left, the main price</a></td><td><span class="pill done">PRICE FIXED ON ALL 62</span></td><td>Dev team</td><td><a href="../product-schema/">ticket</a> · <a href="../price-fix-list/">price list</a></td></tr>
@@ -91,6 +92,16 @@
       </table></div>
 
       <h2 id="details">Each issue in detail</h2>
+
+      <div class="issue" id="i18">
+        <h3>18 · Product review pages: no canonical</h3>
+        <div class="meta"><span class="pill open">OPEN</span><span>Owner: dev team</span><span><a href="../review-pages/">Ticket with code</a></span></div>
+        <dl>
+          <dt>What is wrong</dt><dd>New review pages, for example <a href="https://renter.net/ar/product/1446/maykrwfwn-laslky/reviews/">/ar/product/1446/maykrwfwn-laslky/reviews/</a>, answer 200 with no canonical, title, description or robots tag. The product page links to them. A product id that does not exist also answers 200 with placeholder text.</dd>
+          <dt>Fix</dt><dd>Keep the pages. Add a canonical to the product page on every review page, answer 404 for a missing product, and keep review pages out of the sitemap.</dd>
+          <dt>Checked Dec 1</dt><dd>Found on product 1446 in Arabic and English. Review addresses are not in the product sitemap. Products with no reviews have no review link.</dd>
+        </dl>
+      </div>
 
       <div class="issue" id="i17">
         <h3>17 · Merchant sign-up and lessor onboarding (Nov 9 plan)</h3>
