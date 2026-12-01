@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Renter · Product review pages: add a canonical to the product page</title>
+<title>Renter · Review pages need a canonical</title>
 <link rel="stylesheet" href="../assets/ticket.css?v=5">
 </head>
 <body>
@@ -14,91 +14,67 @@
     <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 1, 2026</p>
   </header>
   <div class="doc-body">
-      <h1>Product review pages: add a canonical to the product page</h1>
-      <div class="statusbar"><span class="pill open">OPEN</span><span class="txt">Checked Dec 1, 2026 on the live site. The new review pages, for example <a href="https://renter.net/ar/product/1446/maykrwfwn-laslky/reviews/">/ar/product/1446/maykrwfwn-laslky/reviews/</a>, answer 200 with no canonical, no title, no description and no robots tag. The product page links to them, so Google can find and index them. They are not in the sitemap, which is correct.</span></div>
+      <h1>Review pages need a canonical</h1>
+      <div class="statusbar"><span class="pill open">OPEN</span><span class="txt">Checked Dec 1. The new review pages have no canonical. Google can index them as copies of the product page.</span></div>
 
       <div class="inshort">
         <h2>In short</h2>
         <dl>
-          <dt>What is wrong</dt><dd>Each product with reviews now has a second address, <code>/product/{id}/{slug}/reviews/</code>, in Arabic and English. The page has no head tags for search engines. Its reviews are also on the product page, with the same review in the product's structured data.</dd>
-          <dt>Why it matters</dt><dd>Without a canonical, Google can index the review page as a second, thin copy of the product, with no title. That splits the product's signals over 2 addresses. A product id that does not exist also answers 200 with placeholder text, so Google can index empty pages.</dd>
-          <dt>The fix</dt><dd>Keep the review pages as they are for visitors. Add a canonical on each review page that points to its product page (change 1). Answer 404 when the product does not exist (change 2). Keep review pages out of the sitemap.</dd>
-          <dt>Owner</dt><dd>Dev team. Paulo and Jan decide who takes it.</dd>
-          <dt>Done when</dt><dd>Every review page has <code>&lt;link rel="canonical"&gt;</code> to its product page in the first HTML response, and a review page for a product id that does not exist answers 404. The check commands are at the end of this page.</dd>
+          <dt>Problem</dt><dd>Products with reviews now have a second page, for example <a href="https://renter.net/ar/product/1446/maykrwfwn-laslky/reviews/">/ar/product/1446/maykrwfwn-laslky/reviews/</a>. It shows the same reviews as the product page, but it has no canonical, no title and no robots tag.</dd>
+          <dt>Why it matters</dt><dd>Google can index it as a thin copy of the product. Then the product competes with its own review page.</dd>
+          <dt>Fix</dt><dd>Keep the page. Add a canonical that points to the product page. Show a 404 when the product does not exist.</dd>
+          <dt>Owner</dt><dd>Paulo and Jan.</dd>
+          <dt>Done when</dt><dd>The 2 checks at the bottom of this page pass.</dd>
         </dl>
       </div>
 
-      <h2 id="now">Live now, Dec 1</h2>
-      <p>This table compares the head tags of the product page and its review page, in the HTML that the server sends:</p>
+      <h2 id="now">What we see today</h2>
       <div class="tablebox"><table>
-        <thead><tr><th>Tag</th><th><a href="https://renter.net/ar/product/1446/maykrwfwn-laslky/">Product page 1446</a></th><th><a href="https://renter.net/ar/product/1446/maykrwfwn-laslky/reviews/">Its review page</a></th></tr></thead>
+        <thead><tr><th></th><th><a href="https://renter.net/ar/product/1446/maykrwfwn-laslky/">Product page</a></th><th><a href="https://renter.net/ar/product/1446/maykrwfwn-laslky/reviews/">Review page</a></th></tr></thead>
         <tbody>
-          <tr><td>Status</td><td>200</td><td>200</td></tr>
-          <tr><td>Canonical</td><td>Self: <code>/ar/product/1446/maykrwfwn-laslky/</code></td><td>None</td></tr>
-          <tr><td><code>&lt;title&gt;</code></td><td>مايكروفون لاسلكي</td><td>None</td></tr>
-          <tr><td>Meta description</td><td>Yes</td><td>None</td></tr>
-          <tr><td>Meta robots</td><td><code>index, follow</code></td><td>None</td></tr>
-          <tr><td>hreflang</td><td>ar, en, x-default</td><td>None</td></tr>
-          <tr><td>The review (فهد التميمي, July 1, 2026, 5 stars)</td><td>Yes, and in the Review structured data</td><td>Yes, the same review</td></tr>
-          <tr><td>In the sitemap</td><td>Yes</td><td>No (0 review addresses in the product sitemap)</td></tr>
+          <tr><td>Canonical</td><td>Yes, to itself</td><td>No</td></tr>
+          <tr><td>Title</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Robots tag</td><td>Yes</td><td>No</td></tr>
+          <tr><td>The reviews</td><td>Yes</td><td>Yes, the same ones</td></tr>
+          <tr><td>In the sitemap</td><td>Yes</td><td>No (correct)</td></tr>
         </tbody>
       </table></div>
-      <p>The English page <a href="https://renter.net/en/product/1446/maykrwfwn-laslky/reviews/">/en/product/1446/maykrwfwn-laslky/reviews/</a> is the same. These addresses also answer 200:</p>
-      <div class="tablebox"><table>
-        <thead><tr><th>Address</th><th>Status</th><th>What the page shows</th></tr></thead>
-        <tbody>
-          <tr><td><code>/ar/product/1446/maykrwfwn-laslky/reviews/?page=2</code></td><td>200</td><td>The same page</td></tr>
-          <tr><td><code>/ar/product/999999/xxx/reviews/</code> (no such product)</td><td>200</td><td>Placeholder text "Category Title Name" and 0 reviews. It must answer 404.</td></tr>
-        </tbody>
-      </table></div>
-      <p>A product with no reviews, for example <a href="https://renter.net/ar/product/2545/kamyra-kanwn-4000d/">2545</a>, has no link to a review page. That is correct.</p>
+      <p>The English page is the same. One more problem: a product that does not exist still shows a review page. <a href="https://renter.net/ar/product/999999/xxx/reviews/">/ar/product/999999/xxx/reviews/</a> answers 200 and shows "Category Title Name".</p>
 
       <h2 id="fix">The fix</h2>
-      <p class="note">We do not have the current code. The file path below is our best guess from the June copy of the repository. Use the same product fetch and the same canonical address that the product page uses today.</p>
-
-      <h3>Change 1: canonical, title and robots on the review page</h3>
-      <p>File: <code>src/app/[locale]/product/[id]/[title]/reviews/page.tsx</code>. Add <code>generateMetadata</code>. The canonical is the product page address, built from the product's own slug, not from the address that was requested:</p>
+      <p class="note">We do not have the current code. The file path is a guess from the June code.</p>
+      <p>In <code>src/app/[locale]/product/[id]/[title]/reviews/page.tsx</code>, add this. Use the same product fetch as the product page:</p>
 <pre>import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }) {
   const { locale, id } = params;
-  const product = await getProduct(id, locale); // the same fetch as the product page
+  const product = await getProduct(id, locale);
   if (!product) notFound();
-
-  const productUrl = `https://renter.net/${locale}/product/${id}/${product.slug}/`;
 
   return {
     title: locale === "ar" ? `تقييمات ${product.title}` : `${product.title} reviews`,
-    alternates: { canonical: productUrl },
-    robots: { index: true, follow: true },
+    alternates: {
+      canonical: `https://renter.net/${locale}/product/${id}/${product.slug}/`,
+    },
   };
 }</pre>
-      <p>Rules:</p>
+      <p>In the page component, show a 404 when the product does not exist:</p>
+<pre>const product = await getProduct(params.id, params.locale);
+if (!product) notFound();</pre>
       <ul>
-        <li>The canonical must be in the first HTML response, not added later by the browser.</li>
-        <li>Every review address points to the product page: <code>?page=2</code> and other pages too.</li>
-        <li>Do not add hreflang on the review page. The product page already has it.</li>
-        <li>Do not add Review or Product structured data on the review page. The product page already has it.</li>
+        <li>The canonical must be in the HTML the server sends.</li>
+        <li><code>?page=2</code> and other review pages point to the product page too.</li>
         <li>Keep review pages out of the sitemap.</li>
       </ul>
 
-      <h3>Change 2: 404 for a product that does not exist</h3>
-      <p>In the same file, in the page component, stop before the page prints when the product is not found:</p>
-<pre>export default async function ReviewsPage({ params }) {
-  const product = await getProduct(params.id, params.locale);
-  if (!product) notFound(); // answers 404, not 200 with "Category Title Name"
-  // ... the current page ...
-}</pre>
-
-      <h2 id="why">Why a canonical, not noindex</h2>
-      <p>The review page shows the reviews of one product, and the same reviews are on the product page. A canonical tells Google that the product page is the main address, and it moves the review page's signals to the product. The page stays open for visitors and for the link on the product page. Google treats a canonical as a strong hint. If Google later shows a review page in Search Console as "Duplicate, Google chose different canonical", that is the expected result.</p>
-
       <h2 id="done">Done when</h2>
-      <p>Run this after the deploy. It prints the canonical of the review page:</p>
+      <p>1. The review page points to the product page:</p>
 <pre>curl -s https://renter.net/ar/product/1446/maykrwfwn-laslky/reviews/ | grep -o '&lt;link[^&gt;]*rel="canonical"[^&gt;]*&gt;'</pre>
-      <p>Expected: <code>&lt;link rel="canonical" href="https://renter.net/ar/product/1446/maykrwfwn-laslky/"/&gt;</code>. Run the same on the English address; expected: the <code>/en/</code> product page. Then check the 404:</p>
+      <p>Expected: <code>https://renter.net/ar/product/1446/maykrwfwn-laslky/</code></p>
+      <p>2. A product that does not exist shows a 404:</p>
 <pre>curl -s -o /dev/null -w "%{http_code}\n" https://renter.net/ar/product/999999/xxx/reviews/</pre>
-      <p>Expected: <code>404</code>. Then tell Saiaf; TMD re-checks the review pages of all products in the sitemap.</p>
+      <p>Expected: <code>404</code></p>
+      <p>Then tell Saiaf. We check all review pages again.</p>
 
       <p><a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a></p>
   </div>
