@@ -11,11 +11,47 @@
 <div class="page">
   <header class="doc-header">
     <a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a>
-    <p class="kicker">Renter × TMD · Dev ticket · checked live Nov 30, 2026</p>
+    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 3, 2026</p>
   </header>
   <div class="doc-body">
 
     <h1>Developer action: expose confirmed bookings to GTM</h1>
+      <div class="statusbar"><span class="pill open">PAULO: 2 FIXES</span><span class="txt">Dec 3: the 3 new events are live on the site. Google Tag Manager version 22 (published Dec 3) sends them to GA4, tested live. 2 values are wrong. The fixes are right below.</span></div>
+
+    <h2 id="dec3">Dec 3: please fix 2 values</h2>
+
+    <p><strong>Fix 1. <code>sign_up</code>: <code>account_type</code></strong></p>
+    <p>Problem: it always sends <code>"renter"</code>. A lessor who signs up also shows as a renter.</p>
+    <p>Fix: send <code>"lessor"</code> when the user signs up as a lessor. The <code>start_as</code> cookie tells you this.</p>
+    <pre><code>// login component, after the new account is created
+const isLessor = getCookie("start_as") === "lessor";
+trackSignUp({
+  userId: String(e.user.id),
+  accountType: isLessor ? "lessor" : "renter"
+});</code></pre>
+
+    <p><strong>Fix 2. <code>lessor_activated</code>: <code>source</code></strong></p>
+    <p>Problem: it always sends <code>"switch"</code>. A new user picks "Lessor" in the profile form right after sign-up, and that also goes through the switch call. So a new lessor shows as a switch.</p>
+    <p>Fix: new account: send <code>"signup"</code>. Old renter account that changes to lessor: send <code>"switch"</code>.</p>
+    <pre><code>// in trackSwitchRoleResult
+source: isNewAccount ? "signup" : "switch"
+// isNewAccount: the account was created in this sign-up session</code></pre>
+
+    <p><strong>2 questions</strong></p>
+    <ol>
+      <li>The event fires only when <code>switchRoleLogin.user.created_at</code> is less than 10 minutes old. When an old renter changes to lessor, is this date old or new? If it is old, the event does not fire. Please make it fire.</li>
+      <li>The code reads <code>created_at</code> as UTC time. Is it UTC or Riyadh time?</li>
+    </ol>
+
+    <p><strong>How we will test</strong></p>
+    <ol>
+      <li>New user, "Start as lessor": <code>sign_up</code> with <code>account_type: "lessor"</code>, and <code>lessor_activated</code> with <code>source: "signup"</code>.</li>
+      <li>New user, renter: <code>sign_up</code> with <code>account_type: "renter"</code>. No <code>lessor_activated</code>.</li>
+      <li>Old renter changes to lessor: <code>lessor_activated</code> with <code>source: "switch"</code>. No <code>sign_up</code>.</li>
+    </ol>
+    <p class="muted">Tell Saiaf when it is live. TMD checks it in GA4. The rest of this ticket is below, unchanged.</p>
+
+    <h2>Booking event</h2>
       <div class="statusbar"><span class="pill progress">LAST CHECK PENDING</span><span class="txt">Checked Nov 30, 2026: nothing left to build. The live <a href="https://www.googletagmanager.com/gtm.js?id=GTM-WXTFBJCJ">Tag Manager container</a> is still version 21 and still has the <code>booking_confirmed</code> trigger. It sends the GA4 event <code>verified_conversion</code> with <code>transaction_id</code>, <code>value</code> and <code>currency</code>. <code>/ar/payment/</code> still answers 307 to the home page. Not re-checked Nov 30: the site push (it needs a login and a real booking) and the GA4 event list. Last GA4 read, Nov 22: no <code>verified_conversion</code> in the last 28 days. Nov 22 meeting: Saiaf fixes the booking event in GA4 this week. Nov 30: <a href="#lessor-tracking">Part 2</a> added, the lessor export and 3 new events asked on Nov 25.</span></div>
     <p class="muted">The <code>/ar/payment/</code> trigger is still invalid, because that URL is not a real page (on Nov 22 it answers 307 to the home page). Checked Nov 22 in the GTM workspace: version 21 still has the trigger "PV - Booking Confirmed Payment Page" (Page Path matches <code>^/(ar|en)/payment/?$</code>) on 1 tag. Because that URL redirects to the home page, this trigger never fires. The <code>booking_confirmed</code> custom event trigger is the one that counts.</p>
 
