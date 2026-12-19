@@ -15,7 +15,7 @@
   </header>
   <div class="doc-body">
       <h1>Staging: the security certificate ran out on Sep 23</h1>
-      <div class="statusbar"><span class="pill progress">RENEWAL NOT CONFIRMED, 7 DAYS LEFT</span><span class="txt"><strong>Dec 19, 2026:</strong> a strict https request to <a href="https://v2-staging.renter.net/ar/">staging /ar/</a> and <a href="https://v2-staging.renter.net/en/">/en/</a> passes (200, no certificate error). Today's check did not read the certificate dates, and the certificate log (crt.sh) did not answer. So we cannot confirm a renewal. The last certificate we saw (Nov 30) ends Dec 26, 2026, 13:35 GMT: 7 days from today. The automatic renewal was due near Nov 26 and was not seen. Staging still carries <code>noindex, nofollow</code> and <code>Disallow: /</code> in its <a href="https://v2-staging.renter.net/robots.txt">robots.txt</a>. No production page points to staging. Jan owns this (Dec 15 list): please renew now, fix the renewal job (commands below), and tell Saiaf.</span></div>
+      <div class="statusbar"><span class="pill done">DONE, RENEWED</span><span class="txt"><strong>Dec 19, 2026:</strong> the staging certificate is renewed. It was issued Dec 17, 2026 (Let's Encrypt YR1) and now runs to Mar 17, 2027, 03:23 GMT. A strict https request to <a href="https://v2-staging.renter.net/ar/">staging /ar/</a> passes. Staging still carries <code>noindex, nofollow</code> and <code>Disallow: /</code> in its <a href="https://v2-staging.renter.net/robots.txt">robots.txt</a>. Next check: the automatic renewal should run near Feb 15, 2027.</span></div>
 
       <div class="inshort">
         <h2>In short</h2>
