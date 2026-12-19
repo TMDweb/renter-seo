@@ -11,19 +11,19 @@
 <div class="page">
   <header class="doc-header">
     <a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a>
-    <p class="kicker">Renter × TMD · From the Oct 11 meeting · checked live Nov 30, 2026</p>
+    <p class="kicker">Renter × TMD · From the Oct 11 meeting · checked live Dec 19, 2026</p>
   </header>
   <div class="doc-body">
       <h1>Product price in schema: the 62 products to correct</h1>
-      <div class="statusbar"><span class="pill done">FIXED, 62 OF 62</span><span class="txt">Checked live Nov 30, 2026 on all 62 products of this list, read at most 2 at a time: 62 of 62 are fixed. Each one now sends Google the price in the "Must be" column: the daily price, or the lowest price when there is no daily term (2674 now says 350). For example <a href="https://renter.net/ar/product/2852/bwb-kat-ktr-blr-216b/">2852</a> now says 500, not 10,500, and <a href="https://renter.net/ar/product/311/frn-shwyh/">311</a> says 5, not 100. The rule was confirmed in the Nov 22 meeting (daily price, else lowest), and the fix went live after that meeting. The other 1,409 products were not re-read this week. The 3 products with no lease term (1476, 1314, 182) now leave the price block out, so no <code>"price": null</code> is left (<a href="../product-schema/">product schema ticket</a>).</span></div>
+      <div class="statusbar"><span class="pill progress">FIXED 62 OF 62, TMD FULL CHECK OPEN</span><span class="txt">Checked live Dec 19, 2026: TMD read every product page in the sitemap (1,595 in Arabic, 1,595 in English, all HTTP 200). All 62 products of this list still show the "Must be" price, on the Arabic and the English page (124 of 124 pages). Full-page checks agree: <a href="https://renter.net/ar/product/2852/bwb-kat-ktr-blr-216b/">2852</a> says 500 (Arabic and English), <a href="https://renter.net/ar/product/311/frn-shwyh/">311</a> says 5, 2674 says 350, 2988 says 50, 2659 says 300, 1446 says 10, 2712 says 100 and 3761 says 650. No page has <code>"price": null</code>, an empty price or a 0 price. Every price is in SAR. 16 products have no price and leave the price block out: 1476, 1314 and 182, plus 305, 324, 420, 553, 645, 832, 1341, 1580, 1583, 1762, 2617, 2624 and 2898 (the same 16 that the merchant feed listed at 0 SAR on Nov 22, see the <a href="../product-schema/">product schema ticket</a>). One check stays open for TMD: the crawl does not keep the lease terms, so the daily-price rule is confirmed only on the 62 listed products, not on the other 1,517 products with a price. One new product, 3973, said 300 on the Arabic page and 200 on the English page. The lessor may have changed it between the two reads. TMD reads it again. Nov 30: 62 of 62 fixed, with the rule from the Nov 22 meeting (daily price, else the lowest price).</span></div>
       <div class="inshort">
         <h2>In short</h2>
         <dl>
           <dt>What is wrong</dt><dd>On these products the single <code>offers.price</code> in the Product schema is the price of the first lease term in the list. It must be the daily price.</dd>
-          <dt>The pattern</dt><dd>61 of the 62 have a daily term that is not first in the list; the code takes the first term. One product, 2674, has no daily term and shows its monthly price (4,500) instead of its lowest price (350 per hour). On the other 1,360 products with a price, the right term is first, so they are already correct (Nov 22: 1,422 products have a price). 3 products have no available term and print <code>"price": null</code> (see the <a href="../product-schema/">product schema ticket</a>).</dd>
+          <dt>The pattern</dt><dd>61 of the 62 have a daily term that is not first in the list; the code takes the first term. One product, 2674, has no daily term and shows its monthly price (4,500) instead of its lowest price (350 per hour). On the other 1,360 products with a price, the right term is first, so they are already correct (Nov 22: 1,422 products have a price). Until Nov 22, 3 products with no available term printed <code>"price": null</code> (see the <a href="../product-schema/">product schema ticket</a>). On Dec 19 the sitemap has 1,595 products per language: 1,579 with a price, 16 with no price block, none with null.</dd>
           <dt>The fix</dt><dd>Do not take the first term. Search the terms for the daily one and use its price. If a product has no daily term, use the lowest price.</dd>
           <dt>Do not change</dt><dd>The <code>priceSpecification</code> entries are correct on all of these. Keep them.</dd>
-          <dt>Done when</dt><dd>Every row below shows the value in the "Must be" column. TMD re-runs the check on all products.</dd>
+          <dt>Done when</dt><dd>Every row below shows the value in the "Must be" column. TMD re-runs the check on all products. Status Dec 19, 2026: the first part is met (62 of 62, Arabic and English). The second part is open: TMD read all 1,595 products, but did not compare the price of the other 1,517 priced products with their lease terms.</dd>
         </dl>
       </div>
       <h2 id="code">The rule in code</h2>
@@ -36,9 +36,9 @@ const mainPrice = daily
 // offers.price = mainPrice</pre>
       <p class="note">Field names follow the June copy of the API query (<code>post_lease_terms</code>, <code>lease_term</code>, <code>type</code>). Adjust them if the live names differ.</p>
       <h2 id="list">The 49 products from the Oct 11 list</h2>
-      <p>On Nov 30 all 49 are fixed: each one now shows the price in the "Must be" column. Until Nov 22 each one showed the price in the "Price until Nov 22" column.</p>
+      <p>On Nov 30 all 49 are fixed: each one now shows the price in the "Must be" column. On Dec 19 all 49 still show it, on the Arabic and the English page. Until Nov 22 each one showed the price in the "Price until Nov 22" column.</p>
       <div class="tablebox"><table>
-        <thead><tr><th>ID</th><th>Product</th><th>Lease terms, in the order the schema lists them</th><th>Price until Nov 22</th><th>Must be</th><th>Nov 30</th></tr></thead>
+        <thead><tr><th>ID</th><th>Product</th><th>Lease terms, in the order the schema lists them</th><th>Price until Nov 22</th><th>Must be</th><th>Dec 19</th></tr></thead>
         <tbody>
           <tr><td>2893</td><td><a href="https://renter.net/ar/product/2893/syarh-bsaeq-tahw-2026/">سيارة بسائق تاهو 2026</a></td><td>300 per hour, 1,300 per day</td><td>300</td><td><strong>1,300</strong></td><td>Fixed</td></tr>
           <tr><td>2892</td><td><a href="https://renter.net/ar/product/2892/syarh-bsaeq-lkzs-es300/">سيارة بسائق لكزس es300</a></td><td>180 per hour, 900 per day</td><td>180</td><td><strong>900</strong></td><td>Fixed</td></tr>
@@ -93,9 +93,9 @@ const mainPrice = daily
       </table></div>
 
       <h2 id="new">10 more products, found Nov 1</h2>
-      <p>Same error, same fix. These were not on the Oct 11 list. Some are new products; the others changed their lease terms since then. On Nov 30 all 10 are fixed (still wrong on Nov 5, Nov 8, Nov 15 and Nov 22):</p>
+      <p>Same error, same fix. These were not on the Oct 11 list. Some are new products; the others changed their lease terms since then. On Nov 30 all 10 are fixed (still wrong on Nov 5, Nov 8, Nov 15 and Nov 22). On Dec 19 all 10 still show the right price:</p>
       <div class="tablebox"><table>
-        <thead><tr><th>ID</th><th>Product</th><th>Lease terms, in the order the schema lists them</th><th>Price until Nov 22</th><th>Must be</th><th>Nov 30</th></tr></thead>
+        <thead><tr><th>ID</th><th>Product</th><th>Lease terms, in the order the schema lists them</th><th>Price until Nov 22</th><th>Must be</th><th>Dec 19</th></tr></thead>
         <tbody>
           <tr><td>3033</td><td><a href="https://renter.net/ar/product/3033/gelly-colray-2025-full-option/">جيلي كولراي 2025 كاملة المواصفات</a></td><td>4,500 per month, 500 per day</td><td>4,500</td><td><strong>500</strong></td><td>Fixed</td></tr>
           <tr><td>2988</td><td><a href="https://renter.net/ar/product/2988/tajyr-syzr-lft-10-mtr-dyzl-fy-alryadh-rafah-mqsyh-aamnh-llayjar-btwsyl-fwry/">تأجير سيزر لفت 10 متر ديزل في الرياض رافعة مقصية آمنة للايجار بتوصيل فوري</a></td><td>700 per month, 100 per hour, 50 per day</td><td>700</td><td><strong>50</strong></td><td>Fixed</td></tr>
@@ -111,23 +111,23 @@ const mainPrice = daily
       </table></div>
 
       <h2 id="nov5">1 more product, found Nov 5</h2>
-      <p>This product was not on the Nov 1 list. It has the same error and takes the same fix. On Nov 30 it is fixed (still wrong until Nov 22):</p>
+      <p>This product was not on the Nov 1 list. It has the same error and takes the same fix. On Nov 30 it is fixed (still wrong until Nov 22). On Dec 19 it is still fixed:</p>
       <div class="tablebox"><table>
-        <thead><tr><th>ID</th><th>Product</th><th>Lease terms, in the order the schema lists them</th><th>Price until Nov 22</th><th>Must be</th><th>Nov 30</th></tr></thead>
+        <thead><tr><th>ID</th><th>Product</th><th>Lease terms, in the order the schema lists them</th><th>Price until Nov 22</th><th>Must be</th><th>Dec 19</th></tr></thead>
         <tbody>
           <tr><td>3566</td><td><a href="https://renter.net/ar/product/3566/dyna-nql-b-almshwar-aw-ayjar-shhry-2024-5mtr-tbryd-tjmyd/">دينا نقل ب المشوار او ايجار شهري 2024 5متر تبريد تجميد</a></td><td>10,000 per month, 500 per day, 350 per hour</td><td>10,000</td><td><strong>500</strong></td><td>Fixed</td></tr>
         </tbody>
       </table></div>
       <h2 id="nov22">2 more products, found Nov 22</h2>
-      <p>These products were added after Nov 15. They had the same error. On Nov 30 both are fixed:</p>
+      <p>These products were added after Nov 15. They had the same error. On Nov 30 both are fixed. On Dec 19 both are still fixed:</p>
       <div class="tablebox"><table>
-        <thead><tr><th>ID</th><th>Product</th><th>Lease terms, in the order the schema lists them</th><th>Price until Nov 22</th><th>Must be</th><th>Nov 30</th></tr></thead>
+        <thead><tr><th>ID</th><th>Product</th><th>Lease terms, in the order the schema lists them</th><th>Price until Nov 22</th><th>Must be</th><th>Dec 19</th></tr></thead>
         <tbody>
           <tr><td>3761</td><td><a href="https://renter.net/ar/product/3761/thlajh-ayswzw-byk-ab-2023/">ثلاجة ايسوزو بيك اب 2023</a></td><td>4,500 per month, 650 per day</td><td>4,500</td><td><strong>650</strong></td><td>Fixed</td></tr>
           <tr><td>3745</td><td><a href="https://renter.net/ar/product/3745/lwry-kryn-5-tn/">لوري كرين 5 طن </a></td><td>15,000 per month, 500 per day</td><td>15,000</td><td><strong>500</strong></td><td>Fixed</td></tr>
         </tbody>
       </table></div>
-      <p class="note">New products keep adding rows to this list. The fix in the template corrects all of them at once, including products that lessors add later.</p>
+      <p class="note">New products keep adding rows to this list. The fix in the template corrects all of them at once, including products that lessors add later. On Dec 19 there are 194 products with an ID above 3761, the newest on this list. All 194 have a price in SAR. Their lease terms were not compared yet.</p>
       <p><a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a></p>
   </div>
 </div>

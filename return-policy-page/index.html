@@ -11,11 +11,11 @@
 <div class="page">
   <header class="doc-header">
     <a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a>
-    <p class="kicker">Renter × TMD · Dev ticket · checked live Nov 30, 2026</p>
+    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 19, 2026</p>
   </header>
   <div class="doc-body">
       <h1>Return policy page for Merchant Center</h1>
-      <div class="statusbar"><span class="pill done">DONE, VERIFIED IN MERCHANT CENTER</span><span class="txt">Checked Nov 30, 2026: <a href="https://renter.net/ar/return-policy/">/ar/return-policy/</a> and <a href="https://renter.net/en/return-policy/">/en/return-policy/</a> answer 200 with <code>noindex, nofollow</code>, and both still carry the approved text word for word, with no change since Nov 5: return at the end of the rental, 0 SAR return cost, and a full refund within 1 day (EN: "the first 24 hours") if the item does not match the listing. Paulo put it live on Nov 1. On Nov 8 Saiaf set the same values in Merchant Center, and the policy showed "Verified" that day (<a href="../merchant-center/">Merchant Center ticket</a>). Merchant Center was not checked this week (no access from this machine).</span></div>
+      <div class="statusbar"><span class="pill done">DONE, PAGES RECHECKED DEC 19</span><span class="txt">Checked live Dec 19, 2026, after the Dec 11 release, the Dec 15 lessor page update and the Dec 16 site menu update. The checks found no change on this page. <a href="https://renter.net/ar/return-policy/">/ar/return-policy/</a> and <a href="https://renter.net/en/return-policy/">/en/return-policy/</a> answer 200 with no redirect and keep <code>noindex, nofollow</code>. Both still carry the approved Oct 18 text word for word: return at the end of the rental, 0 SAR return cost, and a full refund within 1 day (EN: "the first 24 hours") if the item does not match the listing. <code>/return-policy/</code> answers 301 to <code>/ar/return-policy/</code>. robots.txt does not block the page. No sitemap lists it: the crawl of all 10 sitemaps (3,444 URLs) found no return-policy URL and no noindex page. The new site menu does not link to it: the Arabic home page has no link to the page. Paulo put it live on Nov 1. On Nov 8 Saiaf set the same values in Merchant Center, and the policy showed "Verified" that day (<a href="../merchant-center/">Merchant Center ticket</a>). Merchant Center was not checked today (no access from this machine), so its status is still from Nov 8. One small finding for Paulo: the fetched HTML of the Arabic page has no <code>&lt;title&gt;</code> tag. It is not part of the definition of done.</span></div>
       <div class="callout"><strong>Approved by Mr. Mohamed on Sep 7, 2026. Build it.</strong> Context: Google Merchant Center requires a return policy page regardless of business type; the cancellation-policy substitute was rejected, and the gap took every product off Google Shopping on Aug 25 before they returned. This can repeat at any review.</div>
 
       <h2 id="what">What to do (Paulo, done in September)</h2>
@@ -28,7 +28,7 @@
       </ol>
 
       <h2 id="approved">Change approved Oct 18 (Paulo, done Nov 1)</h2>
-      <p class="note">Checked Nov 22, 2026: both pages carry the two paragraphs below, word for word.</p>
+      <p class="note">Checked Dec 19, 2026: both pages carry the two paragraphs below, word for word.</p>
       <p>In the section "إرجاع المنتج المستأجر" on <code>/ar/return-policy/</code>, replace the paragraph with this text. It keeps the current lines and adds the last two sentences:</p>
       <pre dir="rtl" lang="ar">يعيد المستأجر المنتج إلى المؤجر عند نهاية مدة الإيجار المتفق عليها وبالحالة المتفق عليها. نافذة الإرجاع هي نهاية مدة الإيجار المحددة في الحجز. لا توجد رسوم إرجاع؛ تكلفة الإرجاع 0 ريال سعودي. وإذا كان المنتج عند الاستلام غير مطابق للوصف في الإعلان، يحق للمستأجر إرجاعه خلال يوم واحد من الاستلام واسترداد المبلغ كاملاً. تكلفة الإرجاع: 0 ريال.</pre>
       <p>In the section "Return of Rented Products" on <code>/en/return-policy/</code>, replace the paragraph with this text:</p>
@@ -74,10 +74,10 @@
       <h2 id="done">Definition of done</h2>
       <p>The ticket is done when all four checks pass:</p>
       <ol>
-        <li><a href="https://renter.net/ar/return-policy/"><code>https://renter.net/ar/return-policy/</code></a> returns 200 with the <code>noindex</code> meta, visible in view-source. Done: checked Nov 22.</li>
-        <li>Both pages carry the 1-day sentence approved on Oct 18. Done: live Nov 1, checked Nov 22.</li>
-        <li>Merchant Center accepts the return policy (Saiaf verifies in the diagnostics screen). Done: "Verified" on Nov 8.</li>
-        <li>No product disapprovals citing return window or return cost. Done: on Nov 8 the only issue listed was "Vehicles".</li>
+        <li><a href="https://renter.net/ar/return-policy/"><code>https://renter.net/ar/return-policy/</code></a> returns 200 with the <code>noindex</code> meta, visible in view-source. Done: checked Nov 22, still true Dec 19 (EN page too).</li>
+        <li>Both pages carry the 1-day sentence approved on Oct 18. Done: live Nov 1, checked again Dec 19.</li>
+        <li>Merchant Center accepts the return policy (Saiaf verifies in the diagnostics screen). Done: "Verified" on Nov 8. Not checked since then. Saiaf to check it again in Merchant Center.</li>
+        <li>No product disapprovals citing return window or return cost. Done: on Nov 8 the only issue listed was "Vehicles". Not checked since then. On Dec 19 the same 16 products as before still have no price in their Product schema (<a href="../merchant-feed/">merchant feed ticket</a>).</li>
       </ol>
       <p><a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a></p>
   </div>

@@ -401,13 +401,31 @@
   </header>
 
   <div class="doc-body">
-    <p style="color:#55605c;font-size:13px;margin:0 0 8px" class="kicker">Renter × TMD · Archive · checked live Nov 30, 2026</p>
-    <div style="display:flex;gap:12px;align-items:flex-start;padding:12px 16px;margin:0 0 24px;border:1px solid rgba(25,89,84,.2);border-radius:12px;background:#fff" class="statusbar"><span class="pill done">ARCHIVE</span><span class="txt">These are the May 2026 notes on the first v2 staging build. Every item here moved to its own ticket on the <a href="../head-metadata/">dev board</a>, where it is tracked. Nothing on this page is open. Checked Nov 30, 2026: staging still blocks search engines, and the Help Center prototype still answers 404.</span></div>
+    <p style="color:#55605c;font-size:13px;margin:0 0 8px" class="kicker">Renter × TMD · Archive · checked live Dec 19, 2026</p>
+    <div style="display:flex;gap:12px;align-items:flex-start;padding:12px 16px;margin:0 0 24px;border:1px solid rgba(25,89,84,.2);border-radius:12px;background:#fff" class="statusbar"><span class="pill done">ARCHIVE</span><span class="txt"><strong>Dec 19, 2026:</strong> we checked staging, the dev board, the Google Doc, the Help Center prototype links and all 3,444 production sitemap URLs. The archive facts still hold. Staging still blocks search engines. The Help Center prototype still answers 404. Production has none of the May regressions. These are the May 2026 notes on the first v2 staging build. Every item here moved to its own ticket on the <a href="../head-metadata/">dev board</a>, where it is tracked. Nothing on this page is open.</span></div>
 
     <section class="doc-section">
       <div class="warning-box">
-        <h4>Archive, checked Nov 30, 2026</h4>
-        <p>This is the audit of V2 staging from May 6, 2026. It is kept for the record only. Do not work from it. The live status of every issue is on the <a href="../head-metadata/">dev board</a>. On Nov 30, staging still carries <code>noindex, nofollow</code> and <code>Disallow: /</code> in its <a href="https://v2-staging.renter.net/robots.txt">robots.txt</a>, as on Nov 15 and Nov 22. The dev board, the Google Doc and the staging links still open (200 on Nov 22). The Help Center prototype links under References no longer open (404 on Nov 8, Nov 15, Nov 22 and Nov 30).</p>
+        <h4>Archive, checked Dec 19, 2026</h4>
+        <p>This is the audit of V2 staging from May 6, 2026. It is kept for the record only. Do not work from it. The live status of every issue is on the <a href="../head-metadata/">dev board</a>. On Dec 19, staging <a href="https://v2-staging.renter.net/robots.txt">robots.txt</a> is a <code>text/plain</code> file with <code>User-agent: *</code> and <code>Disallow: /</code>, and the staging home and the Tool Kit product page carry <code>noindex, nofollow</code>, as on Nov 15, Nov 22 and Nov 30. Staging still sends the <code>Link</code> hreflang header with staging URLs and has no <code>X-Robots-Tag</code> header. The noindex tag and robots.txt still block it. Staging answered over HTTPS without a certificate error on Dec 19. The certificate ends Dec 26 (Jan, tracked on the dev board). The dev board and the Google Doc returned 200 on Dec 19. The Help Center prototype links under References still do not open (404 on Nov 8, Nov 15, Nov 22, Nov 30 and Dec 19).</p>
+      </div>
+
+      <h3>Production re-check of the May regressions, Dec 19, 2026</h3>
+      <p class="muted">Crawl of all 10 production sitemaps on Dec 19: 3,444 URLs (1,595 product pages, 87 subcategory pages, 10 category pages, 21 blog URLs and 9 pages, per language).</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>May 2026 regression</th><th>Production on Dec 19</th><th class="status">Verdict</th></tr></thead>
+          <tbody>
+            <tr><td>robots.txt and sitemap.xml return the SPA shell</td><td><code>/robots.txt</code> is <code>text/plain</code>, does not block the site and lists the sitemap. <code>/sitemap.xml</code> is a real XML sitemap index.</td><td class="status"><span class="badge ok">Fixed</span></td></tr>
+            <tr><td>Every title is <code>Renter</code>, every description is <code>Renter Description</code></td><td>0 of 3,444 URLs</td><td class="status"><span class="badge ok">Fixed</span></td></tr>
+            <tr><td>No canonical in HTML</td><td>3,444 of 3,444 URLs have a self canonical on renter.net</td><td class="status"><span class="badge ok">Fixed</span></td></tr>
+            <tr><td>No hreflang in HTML</td><td>3,444 of 3,444 URLs have en, ar and x-default on renter.net</td><td class="status"><span class="badge ok">Fixed</span></td></tr>
+            <tr><td>Noindex or wrong robots</td><td>0 URLs carry noindex. All 3,444 answer 200 with no redirect.</td><td class="status"><span class="badge ok">Fixed</span></td></tr>
+            <tr><td>No Product JSON-LD</td><td>3,190 of 3,190 product pages have Product JSON-LD. 0 blocks are invalid. The Tool Kit page has Product and Offer, and no <code>[object Object]</code> rating.</td><td class="status"><span class="badge ok">Fixed</span></td></tr>
+            <tr><td>Test and dummy product names (A.2)</td><td>0 product pages</td><td class="status"><span class="badge ok">Fixed</span></td></tr>
+            <tr><td>One H1 per page (item 25)</td><td>0 URLs without an H1. 23 products (46 URLs) still have two H1 tags: ids 1416, 1419, 1420, 1508, 1556, 1601, 1665, 1718, 1722, 1733, 1898, 1911, 1932, 2040, 2097, 2326, 2658, 2693, 2959, 2981, 3697, 3813, 3900. Tracked on the dev board.</td><td class="status"><span class="badge warn">23 left</span></td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -939,7 +957,7 @@ done</code></pre>
         <li>V1 punch list (Google Doc): <a href="https://docs.google.com/document/d/1_VHd-kZxpz20El3dTINKBPoI6vi1hQDug6TMg-4VRhs/edit?usp=sharing" target="_blank" rel="noopener">Renter · Needed From Dev Team</a></li>
         <li>V2 staging site: <a href="https://v2-staging.renter.net/" target="_blank" rel="noopener">https://v2-staging.renter.net/</a></li>
         <li>V1 production site: <a href="https://renter.net/" target="_blank" rel="noopener">https://renter.net/</a></li>
-        <li>Help Center prototype (Feb 19, no longer online on Nov 22): <a href="https://saiaf25.github.io/TMD/renter-help-section/" target="_blank" rel="noopener">EN</a> · <a href="https://saiaf25.github.io/TMD/renter-help-section/ar/" target="_blank" rel="noopener">AR</a></li>
+        <li>Help Center prototype (Feb 19, no longer online: 404 on Nov 22, Nov 30 and Dec 19): <a href="https://saiaf25.github.io/TMD/renter-help-section/" target="_blank" rel="noopener">EN</a> · <a href="https://saiaf25.github.io/TMD/renter-help-section/ar/" target="_blank" rel="noopener">AR</a></li>
         <li>Google Rich Results Test: <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">search.google.com/test/rich-results</a></li>
       </ul>
     </section>
@@ -947,7 +965,7 @@ done</code></pre>
   </div>
 
   <footer class="doc-footer">
-    <span class="footer-text">Maintained by <strong>Saiaf</strong> · Last audit: 2026-05-06</span>
+    <span class="footer-text">Maintained by <strong>Saiaf</strong> · Last audit: 2026-05-06 · Archive re-checked: 2026-12-19</span>
     <span class="url-pill">tmdweb.github.io/renter-seo/v2-notes/</span>
   </footer>
 

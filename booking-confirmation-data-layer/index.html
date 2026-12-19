@@ -11,12 +11,13 @@
 <div class="page">
   <header class="doc-header">
     <a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a>
-    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 6, 2026</p>
+    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 19, 2026</p>
   </header>
   <div class="doc-body">
 
     <h1>Developer action: expose confirmed bookings to GTM</h1>
-      <div class="statusbar"><span class="pill done">FIXED DEC 3</span><span class="txt">Checked Dec 6 in the live site code: Paulo fixed both values on Dec 3. Nothing is left for Paulo here. Google Tag Manager version 22 sends the 3 events to GA4. Still open for TMD: one real test with an old renter account, and the booking event below.</span></div>
+      <div class="statusbar"><span class="pill progress">3 EVENTS LIVE, 6 OPEN</span><span class="txt"><strong>Dec 19, 2026, checked live:</strong> the live <a href="https://www.googletagmanager.com/gtm.js?id=GTM-WXTFBJCJ">Tag Manager container</a> is now version 23 (22 on Dec 6). It still sends to GA4 <code>G-F246ZT78HF</code>. It still has the <code>sign_up</code>, <code>lessor_activated</code> and <code>listing_published</code> triggers with <code>account_type</code>, <code>is_first_listing</code> and <code>has_iban</code>, and the <code>booking_confirmed</code> trigger. The Arabic and English home pages and the lessor page still load <code>GTM-WXTFBJCJ</code>. The lessor page still uses the <code>start_as</code> cookie. <code>/getstarted/</code> now answers 301 to <code>/ar/get-started/lessor/</code>. Not checked today: GA4 itself, the live site code for the Dec 3 fixes, and any real-account test. Open: the booking event in GA4 and the old payment-page trigger (Saiaf), the old-renter switch test and the listing tests (TMD), the export (Paulo), the app events (Kim).</span></div>
+    <p class="muted">Dec 6, checked in the live site code: Paulo fixed both values on Dec 3. Nothing is left for Paulo in the site code. GTM version 22 sent the 3 events to GA4, confirmed in GA4 Dec 3 to 6.</p>
 
     <h2 id="dec3">Dec 3: 2 values fixed</h2>
     <p><strong>Result, checked Dec 6 in the live code:</strong></p>
@@ -60,8 +61,9 @@ source: isNewAccount ? "signup" : "switch"
     <p class="muted">The rest of this ticket is below, unchanged.</p>
 
     <h2>Booking event</h2>
-      <div class="statusbar"><span class="pill progress">LAST CHECK PENDING</span><span class="txt">Checked Nov 30, 2026: nothing left to build. The live <a href="https://www.googletagmanager.com/gtm.js?id=GTM-WXTFBJCJ">Tag Manager container</a> is still version 21 and still has the <code>booking_confirmed</code> trigger. It sends the GA4 event <code>verified_conversion</code> with <code>transaction_id</code>, <code>value</code> and <code>currency</code>. <code>/ar/payment/</code> still answers 307 to the home page. Not re-checked Nov 30: the site push (it needs a login and a real booking) and the GA4 event list. Last GA4 read, Nov 22: no <code>verified_conversion</code> in the last 28 days. Nov 22 meeting: Saiaf fixes the booking event in GA4 this week. Nov 30: <a href="#lessor-tracking">Part 2</a> added, the lessor export and 3 new events asked on Nov 25.</span></div>
+      <div class="statusbar"><span class="pill progress">OPEN: GA4 CHECK (SAIAF)</span><span class="txt"><strong>Checked Dec 19, 2026:</strong> nothing left to build. The live <a href="https://www.googletagmanager.com/gtm.js?id=GTM-WXTFBJCJ">Tag Manager container</a> is now version 23 and still has the <code>booking_confirmed</code> trigger. It sends the GA4 event <code>verified_conversion</code> with <code>transaction_id</code>, <code>value</code> and <code>currency</code>. <code>/ar/payment/</code> and <code>/en/payment/</code> still answer 307 to the home page. The sitemaps have no payment, booking or checkout page (3,444 URLs, all 200, none redirect). Not checked today: the GA4 event list and the site push (it needs a login and a real booking). Last GA4 read, Nov 22: no <code>verified_conversion</code> in the last 28 days. Nov 22 meeting: Saiaf fixes the booking event in GA4. This is still open on Dec 19. <a href="#lessor-tracking">Part 2</a>: the lessor export and 3 new events, asked on Nov 25.</span></div>
     <p class="muted">The <code>/ar/payment/</code> trigger is still invalid, because that URL is not a real page (on Nov 22 it answers 307 to the home page). Checked Nov 22 in the GTM workspace: version 21 still has the trigger "PV - Booking Confirmed Payment Page" (Page Path matches <code>^/(ar|en)/payment/?$</code>) on 1 tag. Because that URL redirects to the home page, this trigger never fires. The <code>booking_confirmed</code> custom event trigger is the one that counts.</p>
+    <p class="muted">Dec 19: the container text has no plain match for <code>^/(ar|en)/payment/?$</code>, but the word "payment" shows 4 times. So the removal of this trigger is not confirmed. Check it in the GTM workspace. The Arabic and English home page HTML holds the text <code>booking_confirmed</code> once. A plain fetch cannot show if that is a push or only code text. Check a home page load in GTM preview.</p>
 
     <div class="rule">
       Push this event only after the backend confirms a successful booking/payment.
@@ -91,6 +93,7 @@ window.dataLayer.push({
       <li>Failed test: zero events.</li>
       <li>Refresh/back: no duplicate event.</li>
     </ul>
+    <p class="muted">Status Dec 19: none of these 3 tests has a recorded result. Next step: one real paid booking, then find its <code>verified_conversion</code> in GA4 with its booking number.</p>
 
     <h2 id="lessor-tracking">Part 2: lessor sign-ups and first listings (asked Nov 25)</h2>
     <p>Saiaf asked Paulo and Kim for this in Slack #renter-seo on Nov 25. It has two parts: a one-time export, and 3 new events on the site and in the apps.</p>
@@ -141,17 +144,17 @@ window.dataLayer.push({
 });</code></pre>
 
     <p>In the apps (Kim): send the same 3 event names with the same parameters to Firebase Analytics (GA4), at the same moments. Set <code>platform</code> to <code>ios</code> or <code>android</code>.</p>
-    <p>TMD then adds the 3 GTM triggers and GA4 tags in <a href="https://www.googletagmanager.com/gtm.js?id=GTM-WXTFBJCJ">GTM-WXTFBJCJ</a>, sending to GA4 <code>G-F246ZT78HF</code>.</p>
+    <p>TMD then adds the 3 GTM triggers and GA4 tags in <a href="https://www.googletagmanager.com/gtm.js?id=GTM-WXTFBJCJ">GTM-WXTFBJCJ</a>, sending to GA4 <code>G-F246ZT78HF</code>. Done: version 22 (Dec 6) and version 23 (checked Dec 19) carry them.</p>
 
     <h2>Done when (Part 2)</h2>
     <p>Part 2 is done when all of these are true:</p>
     <ul>
-      <li>The export from Nov 1 is shared with Saiaf, one row per day, with the columns above.</li>
-      <li>Test sign-up as a lessor on the site: one <code>sign_up</code> and one <code>lessor_activated</code> with <code>source: "signup"</code>.</li>
-      <li>Test switch from renter to lessor: one <code>lessor_activated</code> with <code>source: "switch"</code>, and no <code>sign_up</code>.</li>
-      <li>Test first listing: one <code>listing_published</code> with <code>is_first_listing: true</code>. The second listing sends <code>false</code>.</li>
-      <li>A failed sign-up, a draft listing, or a refresh sends zero events.</li>
-      <li>The same 3 events show in GA4 DebugView from the iOS and Android apps, with the right <code>platform</code>.</li>
+      <li>The export from Nov 1 is shared with Saiaf, one row per day, with the columns above. Dec 19: no export on record yet (Paulo).</li>
+      <li>Test sign-up as a lessor on the site: one <code>sign_up</code> and one <code>lessor_activated</code> with <code>source: "signup"</code>. Dec 19: the events reached GA4 Dec 3 to 6, but this exact test has no recorded result.</li>
+      <li>Test switch from renter to lessor: one <code>lessor_activated</code> with <code>source: "switch"</code>, and no <code>sign_up</code>. Dec 19: not done yet. It needs a real account and an SMS code.</li>
+      <li>Test first listing: one <code>listing_published</code> with <code>is_first_listing: true</code>. The second listing sends <code>false</code>. Dec 19: no recorded result.</li>
+      <li>A failed sign-up, a draft listing, or a refresh sends zero events. Dec 19: no recorded result.</li>
+      <li>The same 3 events show in GA4 DebugView from the iOS and Android apps, with the right <code>platform</code>. Dec 19: no result from Kim yet.</li>
       <li>Then tell Saiaf. TMD checks each event live in GTM preview and GA4 DebugView.</li>
     </ul>
 

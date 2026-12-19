@@ -11,11 +11,11 @@
 <div class="page">
   <header class="doc-header">
     <a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a>
-    <p class="kicker">Renter × TMD · Sub-ticket of issue 11 · checked live Nov 30, 2026</p>
+    <p class="kicker">Renter × TMD · Sub-ticket of issue 11 · checked live Dec 19, 2026</p>
   </header>
   <div class="doc-body">
       <h1>Blog author page: build /blog/author/renter-team/</h1>
-      <div class="statusbar"><span class="pill done">LIVE ON RENTER.NET</span><span class="txt"><strong>Checked live Nov 30, 2026: the author page is still live.</strong> <a href="https://renter.net/ar/blog/author/renter-team/">/ar/blog/author/renter-team/</a> and <a href="https://renter.net/en/blog/author/renter-team/">/en/blog/author/renter-team/</a> answer 200. They now list 12 posts in Arabic and 11 in English (8 and 8 on Nov 22), including the 4 new Arabic posts and the 3 new English posts. All 23 articles link the author to the page. Both blog sitemaps list the page, now with <code>lastmod</code> Nov 29 (Arabic) and Nov 26 (English). <code>/page/2/</code> and an unknown author answer 404. One item is left for Jan, and it is now due: the <a href="https://admin-production.renter.net/api/v1/blog/authors/renter-team/?locale=ar">author API</a> still ignores <code>page</code> and <code>per_page</code> (it returns all 12 posts) and has no <code>meta</code>. The Arabic author has 12 posts, so the next Arabic post needs a page 2.</span></div>
+      <div class="statusbar"><span class="pill progress">LIVE, API PAGING OPEN FOR JAN</span><span class="txt"><strong>Checked live Dec 19, 2026: the author page is live and page 2 now works.</strong> We checked both author pages, page 1 and page 2, an unknown author, both blog sitemaps, the author API and 2 articles. Both blog sitemaps now list 14 articles in Arabic and 14 in English (12 and 11 on Nov 30). <a href="https://renter.net/ar/blog/author/renter-team/">/ar/blog/author/renter-team/</a> and <a href="https://renter.net/en/blog/author/renter-team/">/en/blog/author/renter-team/</a> answer 200, show the post count 14 and 12 cards on page 1. <a href="https://renter.net/ar/blog/author/renter-team/page/2/">/ar/.../page/2/</a> answers 200 with the page 2 title, H1 and self canonical, and shows the other 2 cards. Both sitemaps list the author page with <code>lastmod</code> Dec 16. One item is still open for Jan: the <a href="https://admin-production.renter.net/api/v1/blog/authors/renter-team/?locale=ar&amp;page=2&amp;per_page=12">author API</a> still ignores <code>page</code> and <code>per_page</code> (it returns all 14 posts) and has no <code>meta</code> and no <code>updated_at</code>. The page does not wait for it now, because the site splits the list itself. Still not checked: the 375 px view, the Rich Results Test and the empty state.</span></div>
       <div class="inshort">
         <h2>In short</h2>
         <dl>
@@ -27,18 +27,18 @@
         </dl>
       </div>
 
-      <h2 id="production">Production check, Nov 9, rechecked Nov 15 and Nov 22</h2>
-      <p>The list below gives each <a href="#done">Done when</a> check with its result on renter.net on Nov 22.</p>
+      <h2 id="production">Production check, Nov 9, rechecked Nov 22, Nov 30 and Dec 19</h2>
+      <p>The list below gives each <a href="#done">Done when</a> check with its result on renter.net on Dec 19, 2026.</p>
       <ol>
-        <li><span class="pill done">PASS</span> Both author pages answer 200, server-rendered, with the breadcrumb, one H1 (<bdi>فريق رينتر</bdi> / Renter Team), the bio, the post count and 8 cards in Arabic and 8 in English (7 in English on Nov 15).</li>
-        <li><span class="pill done">PASS</span> Head: <bdi>مقالات فريق رينتر | مدونة رينتر</bdi> and "Articles by Renter Team | Renter Blog", the bio as description, <code>index, follow, max-image-preview:large</code>, self canonical, ar, en and x-default hreflang in the HTML and in the HTTP <code>Link</code> header, og (type profile) and twitter tags. No staging addresses.</li>
-        <li><span class="pill done">PASS</span> JSON-LD: ProfilePage with an Organization as <code>mainEntity</code> (with <code>alternateName</code>) and a BreadcrumbList with 3 items.</li>
-        <li><span class="pill done">PASS</span> Each card links to its live post and hub, with the same card as the blog home.</li>
-        <li><span class="pill done">PASS</span> <a href="https://renter.net/ar/blog/author/renter-team/page/2/"><code>/page/2/</code></a> answers 404 (8 posts), and <a href="https://renter.net/ar/blog/author/renter-team/page/1/"><code>/page/1/</code></a> answers 308 to the base URL (Nov 22).</li>
-        <li><span class="pill progress">PARTLY TESTED</span> An unknown author slug answers 404 on Nov 22, for example <a href="https://renter.net/en/blog/author/nobody/">/en/blog/author/nobody/</a>. The empty state could not be tested on production, because no author there has 0 posts.</li>
-        <li><span class="pill done">PASS</span> Both blog sitemaps list the author page with a <code>lastmod</code> (2026-11-12T23:15, the Dyna post, unchanged on Nov 22): <a href="https://renter.net/sitemap/ar/blog.xml">ar</a>, <a href="https://renter.net/sitemap/en/blog.xml">en</a>.</li>
-        <li><span class="pill done">PASS</span> On all 16 articles (8 Arabic, 8 English, Nov 22), the BlogPosting <code>author</code> is an Organization with the author page <code>@id</code> and <code>url</code>, and the name in the author box links to it.</li>
-        <li><span class="pill done">PASS</span> Nov 9: at 375 px the Arabic page shows one card per row with no side scroll. Not re-measured Nov 15 or Nov 22. On English pages the shared header "Get Started" button runs 4 px past the screen, on every page of the site. This is not part of this ticket.</li>
+        <li><span class="pill done">PASS</span> Both author pages answer 200, server-rendered, with the breadcrumb, one H1 (<bdi>فريق رينتر</bdi> / Renter Team), the bio, the post count 14 and 12 cards on page 1, in Arabic and English (Dec 19).</li>
+        <li><span class="pill done">PASS</span> Head on Dec 19: <bdi>مقالات فريق رينتر | مدونة رينتر</bdi> and "Articles by Renter Team | Renter Blog", the bio as description, <code>index, follow, max-image-preview:large</code>, self canonical, ar, en and x-default hreflang in the HTML and in the HTTP <code>Link</code> header, og:type profile (checked in Arabic) and the og image. Twitter tags were last checked Nov 22.</li>
+        <li><span class="pill progress">PARTLY TESTED</span> JSON-LD on Dec 19: ProfilePage with an Organization as <code>mainEntity</code> and a BreadcrumbList, and the JSON-LD parses with no error. The Rich Results Test has not been run yet.</li>
+        <li><span class="pill done">PASS</span> Each card links to a live post. All 14 Arabic and 14 English articles answer 200 on Dec 19. The card look was last compared with the blog home on Nov 22.</li>
+        <li><span class="pill done">PASS</span> The Arabic author has 14 posts, so page 2 is needed. <a href="https://renter.net/ar/blog/author/renter-team/page/2/"><code>/page/2/</code></a> answers 200 with the title <bdi>مقالات فريق رينتر، الصفحة 2 | مدونة رينتر</bdi>, the H1 <bdi>فريق رينتر، الصفحة 2</bdi>, a self canonical to <code>/page/2/</code> and 2 cards. Page 1 links to page 2. <a href="https://renter.net/ar/blog/author/renter-team/page/1/"><code>/page/1/</code></a> answers 308 to the base URL (Dec 19). The English page 2 was not opened on Dec 19.</li>
+        <li><span class="pill progress">PARTLY TESTED</span> An unknown author slug answers 404 with <code>noindex</code> on Dec 19, for example <a href="https://renter.net/en/blog/author/nobody/">/en/blog/author/nobody/</a>. The empty state could not be tested on production, because no author there has 0 posts.</li>
+        <li><span class="pill done">PASS</span> Both blog sitemaps list the author page with <code>lastmod</code> 2026-12-16T14:23:30Z, and no <code>/page/N/</code> URL and no other author (Dec 19): <a href="https://renter.net/sitemap/ar/blog.xml">ar</a>, <a href="https://renter.net/sitemap/en/blog.xml">en</a>.</li>
+        <li><span class="pill done">PASS</span> On Dec 19 all 28 articles (14 Arabic, 14 English) have a BlogPosting with an Organization and no JSON-LD error. On the 2 articles we opened, the <code>author</code> has the author page <code>@id</code> and <code>url</code>, and the name in the author box links to it.</li>
+        <li><span class="pill progress">NOT RECHECKED</span> Nov 9: at 375 px the Arabic page shows one card per row with no side scroll. Not re-measured since Nov 9. On English pages the shared header "Get Started" button runs 4 px past the screen, on every page of the site. This is not part of this ticket.</li>
       </ol>
       <figure class="shot"><a href="live-ar-desktop-nov9.webp"><img src="live-ar-desktop-nov9.webp" alt="Live Arabic author page on renter.net at 1,200 px" style="max-width:100%;height:auto;border:1px solid #ddd;border-radius:6px"></a><figcaption>renter.net, Arabic, 1,200 px, Nov 9</figcaption></figure>
       <figure class="shot"><a href="live-en-desktop-nov9.webp"><img src="live-en-desktop-nov9.webp" alt="Live English author page on renter.net at 1,200 px" style="max-width:100%;height:auto;border:1px solid #ddd;border-radius:6px"></a><figcaption>renter.net, English, 1,200 px, Nov 9</figcaption></figure>
@@ -76,7 +76,7 @@
           <tr><td>1</td><td>Breadcrumb</td><td><bdi>الرئيسية &gt; المدونة &gt; فريق رينتر</bdi> · Home &gt; Blog &gt; Renter Team</td><td>Same component as the hub. The last item is plain text with <code>aria-current="page"</code>. Same 3 items on page 2.</td></tr>
           <tr><td>2</td><td>Author header</td><td>Initial in a blue circle (the article author box, at 88 px), H1 = author <code>name</code>, then <code>bio</code>, then the post count (<bdi>6 مقالات</bdi> · 6 articles)</td><td>One H1. On page 2 and later the H1 adds the page: <bdi>فريق رينتر، الصفحة 2</bdi> · Renter Team, page 2. The API sends the same text in <code>role</code> and <code>bio</code>: show it once. When <code>photo</code> is set, show the photo in place of the initial.</td></tr>
           <tr><td>3</td><td>Post list</td><td>H2 <bdi>مقالات فريق رينتر</bdi> · Articles by Renter Team, then the hub card grid</td><td>The same card component as the hub: 16:9 cover, hub chip, title link, excerpt, reading time. 3 columns, 2 under 1,024 px, 1 under 640 px. 12 cards per page. Order: newest <code>publish_at</code> first, then the same tie order as the hub. English lists only posts with <code>en_published</code>.</td></tr>
-          <tr><td>4</td><td>Pager</td><td>Previous, page numbers, Next, as real <code>&lt;a href&gt;</code> links</td><td>Same style as the hub pager. Page 1 lives at the base URL; <code>/page/1/</code> answers 301 to it. A page past the last answers 404. Today there are 6 posts, so only "1" shows and <code>/page/2/</code> must answer 404.</td></tr>
+          <tr><td>4</td><td>Pager</td><td>Previous, page numbers, Next, as real <code>&lt;a href&gt;</code> links</td><td>Same style as the hub pager. Page 1 lives at the base URL; <code>/page/1/</code> answers 301 to it. A page past the last answers 404. On Dec 19 there are 14 posts in each language. The Arabic page 1 links to page 2, and the Arabic <code>/page/2/</code> answers 200.</td></tr>
           <tr><td>5</td><td>Empty state</td><td>Icon, <bdi>لم ينشر فريق رينتر أي مقال بعد</bdi> · Renter Team has not published any articles yet, a short line, and a button to the blog home</td><td>Shown when the author exists but has 0 published posts in that language. See the head rules for this state below.</td></tr>
         </tbody>
       </table></div>
@@ -167,28 +167,28 @@
       <p>Add one entry per author to each blog sitemap (<a href="https://renter.net/sitemap/ar/blog.xml">Arabic</a>, <a href="https://renter.net/sitemap/en/blog.xml">English</a>), as the blog plan already asks. <code>lastmod</code> is the newest <code>updated_at</code> of that author's published posts in that language. List only authors with 1 or more posts in that language, and do not list <code>/page/N/</code>.</p>
 <pre><code>&lt;url&gt;
   &lt;loc&gt;https://renter.net/ar/blog/author/renter-team/&lt;/loc&gt;
-  &lt;lastmod&gt;2026-11-04T23:03:30.000Z&lt;/lastmod&gt;
+  &lt;lastmod&gt;2026-12-16T14:23:30.000Z&lt;/lastmod&gt;
 &lt;/url&gt;</code></pre>
 
       <h2 id="api">API (Jan)</h2>
-      <p>The author endpoint works today, with these gaps for paging.</p>
+      <p>The author endpoint works. On Dec 19 it still has these gaps. The site now builds page 2 without them, so they do not block the page.</p>
       <ul>
-        <li>It returns all posts and ignores <code>page</code>. Add <code>page</code> and <code>per_page=12</code>, and a <code>meta</code> object with <code>total</code>, <code>per_page</code>, <code>current_page</code> and <code>last_page</code>, the same as <code>/api/v1/blog/posts</code>.</li>
-        <li>For posts with the same <code>publish_at</code>, the author list and the hub list use a different order (the 4 posts of Nov 2). Use the same tie order in both.</li>
-        <li>Optional: add the author <code>updated_at</code> for <code>dateModified</code>.</li>
+        <li>It returns all posts and ignores <code>page</code>. On Dec 19, <code>?locale=ar&amp;page=2&amp;per_page=12</code> still returns all 14 posts and no <code>meta</code>. Add <code>page</code> and <code>per_page=12</code>, and a <code>meta</code> object with <code>total</code>, <code>per_page</code>, <code>current_page</code> and <code>last_page</code>, the same as <code>/api/v1/blog/posts</code>.</li>
+        <li>For posts with the same <code>publish_at</code>, the author list and the hub list use a different order (the 4 posts of Nov 2). Use the same tie order in both. Not rechecked on Dec 19.</li>
+        <li>Optional: add the author <code>updated_at</code> for <code>dateModified</code>. Still missing on Dec 19.</li>
       </ul>
 
       <h2 id="done">Done when</h2>
       <p>Each check below must pass on renter.net, in Arabic and English.</p>
       <ol>
-        <li><a href="https://renter.net/ar/blog/author/renter-team/">/ar/blog/author/renter-team/</a> and <a href="https://renter.net/en/blog/author/renter-team/">/en/blog/author/renter-team/</a> answer 200, and the server HTML (curl, no JavaScript) has the breadcrumb, one H1 with the author name, the bio and 6 cards.</li>
+        <li><a href="https://renter.net/ar/blog/author/renter-team/">/ar/blog/author/renter-team/</a> and <a href="https://renter.net/en/blog/author/renter-team/">/en/blog/author/renter-team/</a> answer 200, and the server HTML (curl, no JavaScript) has the breadcrumb, one H1 with the author name, the bio, the post count and up to 12 cards per page.</li>
         <li>The title, description, robots, canonical, the 3 hreflang lines and the og and twitter tags match the <a href="#head">head tags</a>.</li>
         <li>The JSON-LD has a ProfilePage with an Organization as <code>mainEntity</code> and a BreadcrumbList, and the <a href="https://search.google.com/test/rich-results">Rich Results Test</a> shows 0 errors.</li>
         <li>Each card links to the live post and its hub, and looks the same as on the <a href="https://renter.net/ar/blog/">blog home</a>.</li>
-        <li><code>/page/2/</code> answers 404 while the author has 12 posts or fewer, and <code>/page/1/</code> answers 301 to the base URL.</li>
+        <li><code>/page/2/</code> answers 404 while the author has 12 posts or fewer, and 200 with a self canonical when the author has 13 or more. <code>/page/1/</code> redirects to the base URL.</li>
         <li>An author with 0 posts in a language shows the empty state with <code>noindex, follow</code> and is not in that sitemap. An unknown slug answers 404.</li>
         <li>Both blog sitemaps list the author page with a <code>lastmod</code>.</li>
-        <li>On all 6 posts, the BlogPosting <code>author</code> has the <code>@id</code> and <code>url</code> of the author page, and the name in the author box under the post links to it.</li>
+        <li>On all posts, the BlogPosting <code>author</code> has the <code>@id</code> and <code>url</code> of the author page, and the name in the author box under the post links to it.</li>
         <li>At 375 px the page has no side scroll and shows one card per row.</li>
       </ol>
 

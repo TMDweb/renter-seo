@@ -11,11 +11,11 @@
 <div class="page">
   <header class="doc-header">
     <a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a>
-    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 1, 2026</p>
+    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 19, 2026</p>
   </header>
   <div class="doc-body">
       <h1>Review pages need a canonical</h1>
-      <div class="statusbar"><span class="pill done">FIXED DEC 1</span><span class="txt">Paulo pushed the fix on Dec 1. We checked it live the same day: every review page now points to its product page, and a product that does not exist shows a 404. One small item is left: English review pages use the Arabic product name in the title.</span></div>
+      <div class="statusbar"><span class="pill done">DONE</span><span class="txt">Dec 19, 2026 live check: both "Done when" checks pass, and the small English title item is fixed. English review pages now use the English product name, for example "Wireless microphone reviews". Paulo fixed the canonical and the 404 on Dec 1. The English title was fixed by Dec 14. Nothing is left on this ticket.</span></div>
 
       <div class="inshort">
         <h2>In short</h2>
@@ -24,22 +24,24 @@
           <dt>Why it matters</dt><dd>Google can index it as a thin copy of the product. Then the product competes with its own review page.</dd>
           <dt>Fix</dt><dd>Keep the page. Add a canonical that points to the product page. Show a 404 when the product does not exist.</dd>
           <dt>Owner</dt><dd>Paulo and Jan.</dd>
-          <dt>Done when</dt><dd>The 2 checks at the bottom of this page pass.</dd>
+          <dt>Done when</dt><dd>The 2 checks at the bottom of this page pass. Both pass on Dec 19, 2026.</dd>
         </dl>
       </div>
 
-      <h2 id="after">After the fix, Dec 1</h2>
+      <h2 id="after">After the fix, Dec 1 and Dec 19</h2>
       <div class="tablebox"><table>
-        <thead><tr><th>Check</th><th>Result</th></tr></thead>
+        <thead><tr><th>Check</th><th>Dec 1</th><th>Dec 19, 2026</th></tr></thead>
         <tbody>
-          <tr><td>Canonical to the product page</td><td>Yes, on 1446, 1587 and 203, in Arabic and English, and on <code>?page=2</code></td></tr>
-          <tr><td>Title</td><td>Yes. Arabic: "تقييمات مايكروفون لاسلكي". English: "مايكروفون لاسلكي reviews", with the Arabic name (small item left)</td></tr>
-          <tr><td>Wrong slug, for example <code>/ar/product/1446/wrong-slug/reviews/</code></td><td>Redirects to the right address</td></tr>
-          <tr><td>Product that does not exist</td><td>404, in Arabic and English</td></tr>
-          <tr><td>Review pages in the sitemap</td><td>0 (correct)</td></tr>
+          <tr><td>Canonical to the product page</td><td>Yes, on 1446, 1587 and 203, in Arabic and English, and on <code>?page=2</code></td><td>Yes. Checked on 1446 in Arabic and English, 1587 and 203 in English, and on <code>?page=2</code></td></tr>
+          <tr><td>Title</td><td>Yes. Arabic: "تقييمات مايكروفون لاسلكي". English: "مايكروفون لاسلكي reviews", with the Arabic name (small item left)</td><td>Fixed. English: "Wireless microphone reviews" and "Operation code containers reviews". No Arabic letters in the 3 English samples. Arabic title is the same as Dec 1</td></tr>
+          <tr><td>Wrong slug, for example <code>/ar/product/1446/wrong-slug/reviews/</code></td><td>Redirects to the right address</td><td>Yes, 308 to the right address</td></tr>
+          <tr><td>Product that does not exist</td><td>404, in Arabic and English</td><td>404, in Arabic and English. No "Category Title Name"</td></tr>
+          <tr><td>Review pages in the sitemap</td><td>0 (correct)</td><td>0 of 3,444 sitemap addresses (correct)</td></tr>
+          <tr><td>Product pages still work</td><td>Not checked</td><td>Yes. All 3,190 product pages in the sitemap (1,595 per language) answer 200, have a canonical to themselves and have a title</td></tr>
         </tbody>
       </table></div>
-      <p>Small item left: on English review pages, use the English product name in the title, as the English product page does ("Wireless microphone").</p>
+      <p>The small item is fixed: English review pages use the English product name, the same name the English product page shows ("Wireless microphone").</p>
+      <p class="note">Dec 19: 52 of the 1,595 English product pages have Arabic letters in the product name (49 in the page title). This is product data, not a review page problem. We did not open those review pages one by one.</p>
 
       <h2 id="now">Before the fix</h2>
       <div class="tablebox"><table>
@@ -87,7 +89,7 @@ if (!product) notFound();</pre>
       <p>2. A product that does not exist shows a 404:</p>
 <pre>curl -s -o /dev/null -w "%{http_code}\n" https://renter.net/ar/product/999999/xxx/reviews/</pre>
       <p>Expected: <code>404</code></p>
-      <p>Then tell Saiaf. We check all review pages again.</p>
+      <p>Dec 19, 2026: both checks pass. The canonical is the expected address, and the missing product answers 404 in Arabic and English.</p>
 
       <p><a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a></p>
   </div>

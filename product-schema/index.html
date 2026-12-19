@@ -11,36 +11,38 @@
 <div class="page">
   <header class="doc-header">
     <a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a>
-    <p class="kicker">Renter × TMD · Dev ticket · checked live Nov 30, 2026</p>
+    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 19, 2026</p>
   </header>
   <div class="doc-body">
       <h1>Product schema: one field left, the main price</h1>
-      <div class="statusbar"><span class="pill done">5 OF 5 FIXES LIVE ON THE PRODUCTS CHECKED</span><span class="txt">Checked Nov 30, 2026 on the 66 products this ticket names, not on all 1,471: <code>offers.price</code> (fix 4) is now correct on all 62 products of the <a href="../price-fix-list/">price ticket</a>: the daily price when a daily term exists, else the lowest price. Fix 5 is done: 1476, 1314 and 182 (no lease term) now leave the <code>offers</code> block out, so no <code>"price": null</code> is left. Fix 3: product <a href="https://renter.net/ar/product/3717/rafah-shwkyh/">3717</a> now has a plain text <code>description</code>, with no HTML code. Fixes 1 and 2 were correct on all 1,426 products on Nov 22. The product sitemap now lists 1,471 products (45 more than on Nov 22). The empty <code>"description": ""</code> on products with no text was not re-counted.</span></div>
+      <div class="statusbar"><span class="pill progress">ALL 5 FIXES LIVE, 2 CHECKS LEFT</span><span class="txt">Checked Dec 19, 2026 on every product in the sitemap: 1,595 products in each language, 3,190 pages. Every page has valid Product JSON-LD. <code>offers.url</code> (<code>url</code> when there is no offers block), <code>sku</code> and <code>name</code> are correct on all of them. No <code>offers.price</code> is <code>null</code>, 0 or text. Two checks are left: the Rich Results Test, and a count of the empty <code>"description": ""</code>. Both are for Saiaf.</span></div>
+
+      <p class="note"><strong>Dec 19 check:</strong> TMD crawled all 10 sitemaps today. The product sitemap lists 1,595 products in each language (1,471 on Nov 30, so 124 more). All 3,190 product pages answer 200. Fixes 1, 2 and 5 hold on every page, and <code>offers.price</code> is a number on every page with an offers block. View-source of <a href="https://renter.net/ar/product/2545/kamyra-kanwn-4000d/">2545</a> and <a href="https://renter.net/ar/product/311/frn-shwyh/">311</a> matches blocks 1 and 2 on the fields checked. 2852 shows 500, its daily price, not 10,500. Other fields: <code>availability</code> is InStock or OutOfStock on every offer, no page has <code>brand</code>, and <code>aggregateRating</code> and <code>review</code> always come together (16 pages). 16 products now have no <code>offers</code> block (3 named on this ticket, and 2898, had none on Nov 30). Not checked today: the Rich Results Test, and the empty description (the crawl did not store that field).</p>
 
       <div class="inshort">
         <h2>In short</h2>
         <dl>
           <dt>What it is</dt><dd>Each product page carries a hidden code block (JSON-LD, schema type Product). It gives Google the product name, photos, price and address.</dd>
-          <dt>Done so far</dt><dd>Checked Nov 22 on all 1,426 live products: <code>url</code>, <code>offers.url</code>, <code>sku</code> and <code>name</code> are correct on all 1,426 (<code>name</code> equals the visible product name). Good work.</dd>
-          <dt>What is wrong</dt><dd>One field: <code>offers.price</code>, the single main price Google shows in results. On 62 of the 203 products with more than one lease term it is the first term's price, not the daily price (Nov 22; 60 of 195 on Nov 15). On 3 products with no lease term it is <code>null</code>.</dd>
-          <dt>Why it matters</dt><dd>Google shows this one number as the product price in search results. Product 2852 shows 10,500 (the monthly price) although it rents per day.</dd>
+          <dt>Done so far</dt><dd>Checked Dec 19 on all 1,595 live products in each language: <code>offers.url</code> (<code>url</code> when there is no offers block), <code>sku</code> and <code>name</code> are correct on all 3,190 pages (<code>name</code> equals the visible product name). <code>offers.price</code> is a number on all 3,158 pages with an offers block. Good work.</dd>
+          <dt>What is wrong</dt><dd>Nothing in the fields the crawl reads (Dec 19), except a space at the start or end of <code>name</code> on 612 pages. Before Nov 30, <code>offers.price</code> was the first term's price on 62 products and <code>null</code> on 3. Both are fixed. Two checks are left: the Rich Results Test, and a count of the empty <code>"description": ""</code>.</dd>
+          <dt>Why it matters</dt><dd>Google shows this one number as the product price in search results. Product 2852 showed 10,500 (the monthly price) although it rents per day. On Dec 19 it shows 500, its daily price.</dd>
           <dt>The fix</dt><dd>One rule in the template: <code>offers.price</code> = the daily price when a daily term exists, else the lowest price among the terms.</dd>
-          <dt>Owner</dt><dd>Dev team. Paulo and Jan decide who takes it.</dd>
-          <dt>Done when</dt><dd><code>/ar/product/311/frn-shwyh/</code> shows <code>"price": 5</code> (its daily price), and the Rich Results Test shows no errors.</dd>
+          <dt>Owner</dt><dd>Dev team for the code (live). Saiaf for the two checks left. If the count finds empty descriptions, the dev team leaves the field out.</dd>
+          <dt>Done when</dt><dd><code>/ar/product/311/frn-shwyh/</code> shows <code>"price": 5</code> (its daily price), and the Rich Results Test shows no errors. Dec 19: the first part is done. The Rich Results Test is not run yet.</dd>
         </dl>
       </div>
 
-      <p class="note"><strong>Nov 30 update:</strong> fixes 3, 4 and 5 are live on every product this ticket names (3717; the 62 on the price ticket; 1476, 1314 and 182). The table below is the Nov 22 state.</p>
-      <h2 id="fields">The 5 fixes: 2 done, 1 almost done, 2 open</h2>
-      <p>This table gives each fix, what is live on Nov 22, and how many products are still wrong.</p>
+      <p class="note"><strong>Nov 30 update:</strong> fixes 3, 4 and 5 are live on every product this ticket names (3717; the 62 on the price ticket; 1476, 1314 and 182).</p>
+      <h2 id="fields">The 5 fixes: all 5 live on Dec 19</h2>
+      <p>This table gives each fix, what is live on Dec 19, and how many product pages are still wrong (1,595 products in each language, 3,190 pages).</p>
       <div class="tablebox"><table>
-        <thead><tr><th>#</th><th>Field</th><th>Live now (Nov 22)</th><th>Must be</th><th>Wrong on</th></tr></thead>
+        <thead><tr><th>#</th><th>Field</th><th>Live now (Dec 19)</th><th>Must be</th><th>Wrong on</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td><code>url</code> and <code>offers.url</code></td><td><strong>Done.</strong> Equal to the page canonical on 1,426 of 1,426 products.</td><td>The page canonical</td><td>0 of 1,426</td></tr>
-          <tr><td>2</td><td><code>name</code></td><td><strong>Done.</strong> Equal to the visible product name on 1,426 of 1,426.</td><td>The API <code>title</code> field</td><td>0 of 1,426</td></tr>
-          <tr><td>3</td><td><code>description</code></td><td><strong>Almost done.</strong> Plain text on 1,425 products on Nov 22. Since Nov 8, and still on Nov 22: <a href="https://renter.net/ar/product/3717/rafah-shwkyh/">3717</a> prints <code>&amp;amp;amp;amp;ndash</code>, a dash that is HTML-encoded 4 times. Decode until no code is left. 110 products have no description text. On Nov 22 the block prints an empty <code>"description": ""</code> on these 110. Better: leave the field out when there is no text.</td><td>Plain text</td><td>1 of 1,426</td></tr>
-          <tr><td>4</td><td><code>offers.price</code></td><td><strong>Open.</strong> Still the price of the first lease term. 311 says 100 (monthly) although it rents for 5 a day. 2852 says 10,500 (monthly).</td><td>The daily price when a daily term exists, else the lowest price</td><td>62 of 1,426 (the ones whose first term is not daily): the same 60 as on Nov 5, Nov 8 and Nov 15, plus 3745 and 3761, added since Nov 15</td></tr>
-          <tr><td>5</td><td><code>offers.price</code> with no lease term</td><td><strong>Open.</strong> 3 products have no lease term and print <code>"price": null</code>: <a href="https://renter.net/ar/product/1476/shywl-ktr-blr-938/">1476</a>, <a href="https://renter.net/ar/product/1314/mwldat-khrbaa-generators/">1314</a>, <a href="https://renter.net/ar/product/182/shn-thbyhh/">182</a>.</td><td>Never <code>null</code>. If a product has no price, leave the <code>offers</code> block out, or hide the product until the lessor adds a price</td><td>3 of 1,426, the same 3 as on Nov 5, Nov 8, Nov 15 and Nov 22</td></tr>
+          <tr><td>1</td><td><code>url</code> and <code>offers.url</code></td><td><strong>Done.</strong> <code>offers.url</code> equals the page canonical on 3,190 of 3,190 pages (<code>url</code> on the 16 products with no offers block). English pages use the <code>/en/</code> URL. On 311 and 2545 both fields were checked: equal.</td><td>The page canonical</td><td>0 of 3,190</td></tr>
+          <tr><td>2</td><td><code>name</code></td><td><strong>Done.</strong> Equal to the visible H1 on 3,190 of 3,190. Small point: on 612 pages <code>name</code> keeps a space at the start or end. Trim it when convenient.</td><td>The API <code>title</code> field</td><td>0 of 3,190</td></tr>
+          <tr><td>3</td><td><code>description</code></td><td><strong>Done on <a href="https://renter.net/ar/product/3717/rafah-shwkyh/">3717</a>.</strong> Its schema <code>description</code> starts as plain text with a real dash, no HTML code (Dec 19; first 80 characters read). One HTML-encoded dash (<code>ndash</code>) code is still in the page source of 3717; its place was not found. <strong>Not counted:</strong> the empty <code>"description": ""</code> (110 products on Nov 22). The Dec 19 crawl did not store this field. Sample 1314 has no empty description.</td><td>Plain text. No field when there is no text</td><td>Not counted on Dec 19</td></tr>
+          <tr><td>4</td><td><code>offers.price</code></td><td><strong>Done.</strong> A JSON number on all 3,158 pages with an offers block: none is <code>null</code>, 0 or text. Daily price checked on 3 products: 311 says 5, 2852 says 500 (not 10,500), 2545 says 200. All 62 on the <a href="../price-fix-list/">price ticket</a> were correct on Nov 30.</td><td>The daily price when a daily term exists, else the lowest price</td><td>0 of 3,158 with a bad value. The daily rule was checked on 3 products today, not on all</td></tr>
+          <tr><td>5</td><td><code>offers.price</code> with no lease term</td><td><strong>Done.</strong> No page prints <code>"price": null</code>. 16 products leave the <code>offers</code> block out (3 named on this ticket, and 2898, had none on Nov 30): <a href="https://renter.net/ar/product/1476/shywl-ktr-blr-938/">1476</a>, <a href="https://renter.net/ar/product/1314/mwldat-khrbaa-generators/">1314</a>, <a href="https://renter.net/ar/product/182/shn-thbyhh/">182</a>, and 13 more: 305, 324, 420, 553, 645, 832, 1341, 1580, 1583, 1762, 2617, 2624, 2898. 2898 had every price at 0 before Nov 30. The page text of the 13 was not checked.</td><td>Never <code>null</code>. If a product has no price, leave the <code>offers</code> block out, or hide the product until the lessor adds a price</td><td>0 of 3,190</td></tr>
         </tbody>
       </table></div>
 
@@ -156,10 +158,10 @@
       <h2 id="done">Done when</h2>
       <p>The ticket closes when all 4 checks below pass.</p>
       <ol>
-        <li>View-source on <a href="https://renter.net/ar/product/2545/kamyra-kanwn-4000d/">/ar/product/2545/</a> matches block 1, and on <a href="https://renter.net/ar/product/311/frn-shwyh/">/ar/product/311/</a> matches block 2.</li>
-        <li>The <a href="https://search.google.com/test/rich-results?url=https%3A%2F%2Frenter.net%2Far%2Fproduct%2F311%2Ffrn-shwyh%2F">Rich Results Test</a> shows no errors for both pages.</li>
-        <li>No <code>null</code> values and no HTML codes such as <code>&amp;nbsp;</code> anywhere in the block.</li>
-        <li>Tell Saiaf after the deploy; TMD re-checks all products in the sitemap (1,426 on Nov 22).</li>
+        <li>View-source on <a href="https://renter.net/ar/product/2545/kamyra-kanwn-4000d/">/ar/product/2545/</a> matches block 1, and on <a href="https://renter.net/ar/product/311/frn-shwyh/">/ar/product/311/</a> matches block 2. <strong>Dec 19: pass</strong> on name, sku, url, <code>offers.url</code>, <code>offers.price</code>, terms and availability (description checked on 2545). Not compared character by character.</li>
+        <li>The <a href="https://search.google.com/test/rich-results?url=https%3A%2F%2Frenter.net%2Far%2Fproduct%2F311%2Ffrn-shwyh%2F">Rich Results Test</a> shows no errors for both pages. <strong>Dec 19: open.</strong> Not run yet (Saiaf, by hand).</li>
+        <li>No <code>null</code> values and no HTML codes such as <code>&amp;nbsp;</code> anywhere in the block. <strong>Dec 19: partly checked.</strong> No <code>"price": null</code> on any product page. No HTML code in the first 80 characters of the schema description of 2545 and 3717. A full description scan is not done.</li>
+        <li>Tell Saiaf after the deploy; TMD re-checks all products in the sitemap (1,595 on Dec 19). <strong>Dec 19: pass</strong> on valid JSON-LD, <code>url</code>, <code>name</code>, <code>sku</code> and <code>offers.price</code> for all 1,595 products in each language.</li>
       </ol>
 
       <p><a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a></p>

@@ -11,27 +11,27 @@
 <div class="page">
   <header class="doc-header">
     <a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a>
-    <p class="kicker">Renter × TMD · Dev ticket · checked live Nov 30, 2026</p>
+    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 19, 2026</p>
   </header>
   <div class="doc-body">
       <h1>Home page: correct the product list block</h1>
-      <div class="statusbar"><span class="pill done">DONE NOV 4</span><span class="txt">Checked live Nov 30, 2026: still correct. <a href="https://renter.net/ar/">/ar/</a> prints the list once, with 31 entries at positions 1 to 31, each with <code>url</code>, in the same order as the 31 product cards (the page showed 32 cards on Nov 22). <a href="https://renter.net/en/">/en/</a> also prints 31 entries. One item is left outside the 5 rules: the home page H1 is still hidden (<code>class="hidden"</code>) on both pages. Nov 22 meeting: the new home page gets the side column nav and hero 1 ("Two halves"); Paulo sends mock-ups first.</span></div>
+      <div class="statusbar"><span class="pill done">DONE, H1 STILL HIDDEN</span><span class="txt">Checked live Dec 19, 2026: still correct after the Dec 11 release (new home hero) and the Dec 16 top menu. <a href="https://renter.net/ar/">/ar/</a> and <a href="https://renter.net/en/">/en/</a> each print Organization, WebSite, CollectionPage and ItemList once, and 32 list entries for 32 product card links. The list starts at position 1, no entry uses <code>item</code>, and its name equals the H1. One item is still open outside the 5 rules: the home page H1 is still hidden (<code>&lt;h1 class="hidden"&gt;</code>) on both pages. This is front-end work.</span></div>
 
       <div class="inshort">
         <h2>In short</h2>
         <dl>
-          <dt>Done so far</dt><dd>Part A is live since Sep 29: the Organization and WebSite block is back on <code>/ar/</code> and <code>/en/</code>, as specified below. Keep it. Part B is live on production since Nov 4.</dd>
+          <dt>Done so far</dt><dd>Part A is live since Sep 29: the Organization and WebSite block is back on <code>/ar/</code> and <code>/en/</code>, as specified below. Keep it. Part B is live on production since Nov 4. Checked again Dec 19: both parts still pass.</dd>
           <dt>What was wrong</dt><dd>Until Nov 4 the product list block (CollectionPage) on both home pages had 5 errors: no name, an address with a double slash, printed twice, the wrong link field, and positions that started at 3. It listed 12 of the 32 products on the page. All 5 are fixed.</dd>
-          <dt>What is left</dt><dd>The home page H1 is hidden with <code>class="hidden"</code>. Make it visible, as on product and category pages.</dd>
+          <dt>What is left</dt><dd>The home page H1 is hidden with <code>class="hidden"</code>. Make it visible, as on product and category pages. Still hidden on Dec 19, also with the new hero from Dec 11.</dd>
           <dt>Why it matters</dt><dd>A list with errors can be misread or ignored by Google. The same list template is used on the 194 category pages, so one fix corrects all of them.</dd>
           <dt>The fix</dt><dd>Part B: correct the product list with the 5 rules below, using the shared <code>collectionPageLd</code> function. Part A below is kept as the reference for the live identity block.</dd>
           <dt>Owner</dt><dd>Dev team. Paulo and Jan decide who takes it.</dd>
-          <dt>Done when</dt><dd>The list check at the end of this page passes on <code>/ar/</code> and <code>/en/</code>. It passes on Nov 4, Nov 5, Nov 8, Nov 15 and Nov 22.</dd>
+          <dt>Done when</dt><dd>The list check at the end of this page passes on <code>/ar/</code> and <code>/en/</code>. It passed on Nov 4, Nov 5, Nov 8, Nov 15, Nov 22 and Nov 30. On Dec 19 the type counts and the start position were checked again and still pass. The Rich Results Test and the <code>url</code> in each entry were not checked again on Dec 19.</dd>
         </dl>
       </div>
 
-      <h2 id="proof">Proof, Nov 22: production passes</h2>
-      <p>This table gives each rule and the live answer on both home pages on Nov 22:</p>
+      <h2 id="proof">Proof, Dec 19: production passes</h2>
+      <p>This table gives each rule and the live answer on both home pages on Dec 19:</p>
       <div class="tablebox"><table>
         <thead><tr><th>Check</th><th>/ar/</th><th>/en/</th><th>Must be</th></tr></thead>
         <tbody>
@@ -39,16 +39,17 @@
           <tr><td>Product list: address (<code>url</code>)</td><td><code>https://renter.net/ar/</code></td><td><code>https://renter.net/en/</code></td><td>one slash at the end</td></tr>
           <tr><td>Product list: <code>name</code></td><td>the H1 text</td><td>the H1 text</td><td>the page H1</td></tr>
           <tr><td>Product list: printed</td><td>once</td><td>once</td><td>once</td></tr>
-          <tr><td>Product list: link field in each entry</td><td><code>url</code></td><td><code>url</code></td><td><code>url</code></td></tr>
-          <tr><td>Product list: positions</td><td>1 to 32</td><td>1 to 32</td><td>1 to N</td></tr>
-          <tr><td>Product list: products</td><td>32 of the 32 on the page, same order</td><td>32 of the 32, same order</td><td>all product cards on the page</td></tr>
-          <tr><td>Page H1</td><td>hidden (<code>class="hidden"</code>)</td><td>hidden</td><td>visible, as on product and category pages</td></tr>
+          <tr><td>Product list: link field in each entry</td><td>no <code>item</code> (last checked entry by entry Nov 30)</td><td>no <code>item</code> (last checked entry by entry Nov 30)</td><td><code>url</code></td></tr>
+          <tr><td>Product list: positions</td><td>start at 1, 32 entries</td><td>start at 1, 32 entries</td><td>1 to N</td></tr>
+          <tr><td>Product list: products</td><td>32 entries, 32 product card links</td><td>32 entries, 32 product card links</td><td>all product cards on the page</td></tr>
+          <tr><td>Page H1</td><td>one H1, hidden (<code>class="hidden"</code>)</td><td>one H1, hidden</td><td>visible, as on product and category pages</td></tr>
         </tbody>
       </table></div>
-      <p>Types on each home page: Organization, WebSite, CollectionPage and ItemList once each, and 32 ListItem entries, one per product card. On Nov 22 the same list is still correct on all 194 category and subcategory pages, for example <a href="https://renter.net/ar/cars-and-vehicles/">/ar/cars-and-vehicles/</a>, <a href="https://renter.net/en/equipment-and-tools/">/en/equipment-and-tools/</a> and <a href="https://renter.net/en/properties/apartments/">/en/properties/apartments/</a>: one script, positions from 1, <code>url</code> in each entry, and the list equals the product cards. On subcategory pages the list name still has " | Renter" or "| رينتر" at the end and the H1 does not. That is correction 5 on the <a href="../category-schema/">category ticket</a>.</p>
+      <p>Types on each home page: Organization, WebSite, CollectionPage and ItemList once each, and 32 ListItem entries, one per product card link. The list address is <code>https://renter.net/ar/</code> or <code>https://renter.net/en/</code>, no address has a double slash, and no entry uses <code>item</code>. The display order was last compared entry by entry on Nov 30.</p>
+      <p>Category pages, Dec 19 crawl of all 194 category and subcategory pages in the sitemaps: all answer 200, all have CollectionPage and ItemList, none has invalid JSON-LD, and each has exactly one H1. 14 subcategory pages (7 per language, for example <a href="https://renter.net/ar/courts-and-arenas/volleyball-courts/">/ar/courts-and-arenas/volleyball-courts/</a>) print a list with no entries. Spot checks: <a href="https://renter.net/ar/cars-and-vehicles/">/ar/cars-and-vehicles/</a> prints one list with 12 entries for 12 product card links, from position 1, with no <code>item</code>. <a href="https://renter.net/en/properties/apartments/">/en/properties/apartments/</a> prints one list with 12 entries. Its list name still ends with " | Renter" and the H1 does not. That is correction 5 on the <a href="../category-schema/">category ticket</a>. The crawl records the schema types of each page, not the number of lists or the list names, so those two points were checked on the spot-check pages only.</p>
 
       <h2 id="identity">Part A: the identity block (done, live since Sep 29, kept for reference)</h2>
-      <p>This block is live next to the product list. One script per language. Checked Oct 11: the logo URL answers 200, the search URL <code>/ar/search/?q=</code> answers 200 with results, the social links are the ones in the site footer, and the phone and email are the ones on the return policy page.</p>
+      <p>This block is live next to the product list. One script per language. Checked Oct 11: the logo URL answers 200, the search URL <code>/ar/search/?q=</code> answers 200 with results, the social links are the ones in the site footer, and the phone and email are the ones on the return policy page. Checked again Dec 19: the block on <code>/ar/</code> still has the same <code>@id</code>, logo, legal name, social links, support phone, WebSite <code>@id</code> and search address. <code>/en/</code> has its own WebSite <code>@id</code>, search address and <code>inLanguage</code> "en". The logo URL answers 200 (image/png). The search URL answers 200 with 12 product links for the word سيارة.</p>
       <p>Add this function to one shared file, for example <code>src/lib/jsonld.tsx</code>:</p>
 <pre>const ORGANIZATION = {
   "@type": "Organization",

@@ -11,43 +11,43 @@
 <div class="page">
   <header class="doc-header">
     <a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a>
-    <p class="kicker">Renter × TMD · Dev ticket · checked live Nov 30, 2026</p>
+    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 19, 2026</p>
   </header>
   <div class="doc-body">
       <h1>Product addresses: one official address per product, and "not found" for deleted products</h1>
-      <div class="statusbar"><span class="pill done">DONE</span><span class="txt">Checked Nov 30, 2026: all 4 checks below still pass, in Arabic and English. A wrong slug or no slug answers 308 to the official address, for example <a href="https://renter.net/ar/product/2893/anything-wrong/">/ar/product/2893/anything-wrong/</a> and <a href="https://renter.net/en/product/2893/">/en/product/2893/</a>. Deleted and unknown products answer 404 (2894 was deleted after Nov 22 and now answers 404). All 1,471 Arabic and all 1,471 English products in the sitemap answer 200 with a self canonical (one slow Screaming Frog crawl), so the sitemap lists no deleted product. The sitemap has 45 more products than on Nov 22 (1,426).</span></div>
+      <div class="statusbar"><span class="pill done">DONE</span><span class="txt">Checked live Dec 19, 2026: all 4 checks below still pass, in Arabic and English. Nothing changed for the worse since Nov 30. A wrong slug or no slug answers 308 to the official address, for example <a href="https://renter.net/ar/product/2545/4000d/">/ar/product/2545/4000d/</a> and <a href="https://renter.net/en/product/2893/">/en/product/2893/</a>. Deleted and unknown products answer 404. We crawled all 1,595 Arabic and all 1,595 English products in the sitemap: each answers 200 and is indexable, with a self canonical, correct hreflang (ar, en, x-default) and a Product JSON-LD that uses the official address. The two sitemaps list the same 1,595 products, 124 more than on Nov 30 (1,471).</span></div>
 
       <div class="inshort">
         <h2>In short</h2>
         <dl>
           <dt>What is wrong (1)</dt><dd>A product page opens at any address that has its number. <code>/ar/product/2545/kamyra-kanwn-4000d/</code>, <code>/ar/product/2545/4000d/</code> and <code>/ar/product/2545/anything/</code> all show the same page, and each copy tells Google that it is the official address.</dd>
-          <dt>What is wrong (2)</dt><dd>When a product is deleted, its address sends the visitor to the home page. On Oct 11, 99 of the 1,188 product addresses in the sitemap did this (8%). Fixed on Oct 25: on Nov 30, 0 of the 1,471 addresses in the sitemap fail.</dd>
+          <dt>What is wrong (2)</dt><dd>When a product is deleted, its address sends the visitor to the home page. On Oct 11, 99 of the 1,188 product addresses in the sitemap did this (8%). Fixed on Oct 25: on Dec 19, 0 of the 1,595 addresses in the sitemap fail.</dd>
           <dt>Why it matters</dt><dd>(1) Google can index several copies of one product and split its ranking between them. It already indexes two addresses for 11 products, for example <code>/ar/product/1662/120/</code>. (2) Google still lists deleted products as indexed (for example <code>/ar/product/2797/</code>, last crawled Sep 5). A searcher who clicks one lands on the home page with no explanation. Google calls a missing page that does not answer "not found" a soft 404, and the sitemap keeps sending Google to 99 dead addresses.</dd>
           <dt>The fix</dt><dd>In the product page code: a product that does not exist answers 404 ("not found"). An address with any slug other than the official one moves permanently (308) to the official address. The canonical tag is built from the product data, never from the address that was typed. The sitemap lists live products only.</dd>
           <dt>Owner</dt><dd>Dev team. The sitemap change goes to whoever builds <code>/sitemap/ar/products.xml</code>.</dd>
-          <dt>Done when</dt><dd>The 4 checks at the end of this page give the expected answers.</dd>
+          <dt>Done when</dt><dd>The 4 checks at the end of this page give the expected answers. Met: all 4 passed live on Dec 19, 2026.</dd>
         </dl>
       </div>
 
-      <h2 id="nov1">Live checks, Nov 30</h2>
-      <p>Every address in this table gave the expected answer on Nov 30, as on Nov 22. Product 2894 was deleted after Nov 22 (it answers 404 and left the sitemap, which is correct), so the no-slug rows now use 2893:</p>
+      <h2 id="nov1">Live checks, Dec 19</h2>
+      <p>Every address in this table gave the expected answer on Dec 19, as on Nov 30 and Nov 22, except <code>/ar/product/2893/anything-wrong/</code>, which we did not re-check on Dec 19 (it passed on Nov 30; the same wrong-slug rule passed for 2545 in Arabic and English on Dec 19). Product 2894 was deleted after Nov 22 (it answers 404 and left the sitemap, which is correct), so the no-slug rows use 2893, which is still live and in the sitemap:</p>
       <div class="tablebox"><table>
-        <thead><tr><th>Address</th><th>Answer Nov 30</th><th>Result</th></tr></thead>
+        <thead><tr><th>Address</th><th>Answer Dec 19</th><th>Result</th></tr></thead>
         <tbody>
           <tr><td><a href="https://renter.net/ar/product/2545/kamyra-kanwn-4000d/">/ar/product/2545/kamyra-kanwn-4000d/</a></td><td>200, canonical = itself</td><td>Pass</td></tr>
           <tr><td><a href="https://renter.net/ar/product/2545/4000d/">/ar/product/2545/4000d/</a></td><td>308 to <code>/ar/product/2545/kamyra-kanwn-4000d/</code></td><td>Pass</td></tr>
-          <tr><td><a href="https://renter.net/ar/product/2893/anything-wrong/">/ar/product/2893/anything-wrong/</a></td><td>308 to <code>/ar/product/2893/syarh-bsaeq-tahw-2026/</code></td><td>Pass (200 with a self canonical on Oct 18)</td></tr>
+          <tr><td><a href="https://renter.net/ar/product/2893/anything-wrong/">/ar/product/2893/anything-wrong/</a></td><td>308 to <code>/ar/product/2893/syarh-bsaeq-tahw-2026/</code></td><td>Pass on Nov 30, not re-checked Dec 19 (200 with a self canonical on Oct 18)</td></tr>
           <tr><td><a href="https://renter.net/ar/product/2893/">/ar/product/2893/</a> (no slug)</td><td>308 to <code>/ar/product/2893/syarh-bsaeq-tahw-2026/</code></td><td>Pass (2894, used until Nov 22, is deleted and answers 404)</td></tr>
           <tr><td><a href="https://renter.net/en/product/2545/x/">/en/product/2545/x/</a> (English, wrong slug)</td><td>308 to <code>/en/product/2545/kamyra-kanwn-4000d/</code></td><td>Pass</td></tr>
           <tr><td><a href="https://renter.net/en/product/2893/">/en/product/2893/</a> (English, no slug)</td><td>308 to <code>/en/product/2893/syarh-bsaeq-tahw-2026/</code></td><td>Pass</td></tr>
           <tr><td><a href="https://renter.net/ar/product/2545/kamyra-kanwn-4000d">/ar/product/2545/kamyra-kanwn-4000d</a> (no end slash)</td><td>308 to the address with the slash</td><td>Pass</td></tr>
           <tr><td><a href="https://renter.net/ar/product/2797/ntyndw-swytsh/">/ar/product/2797/ntyndw-swytsh/</a> (deleted)</td><td>404</td><td>Pass</td></tr>
           <tr><td><a href="https://renter.net/ar/product/99999999/x/">/ar/product/99999999/x/</a> (never existed)</td><td>404</td><td>Pass</td></tr>
-          <tr><td><a href="https://renter.net/sitemap/ar/products.xml">/sitemap/ar/products.xml</a></td><td>1,471 products, all answer 200, each canonical = itself. The English sitemap also lists 1,471 products, and all 1,471 gave the same result.</td><td>Pass</td></tr>
+          <tr><td><a href="https://renter.net/sitemap/ar/products.xml">/sitemap/ar/products.xml</a></td><td>1,595 products, all answer 200, each canonical = itself, robots "index, follow". The English sitemap lists the same 1,595 products, and all 1,595 gave the same result. Product 2797 (deleted) is in neither sitemap.</td><td>Pass</td></tr>
         </tbody>
       </table></div>
-      <p>On Nov 8 we also tested 20 random products from the sitemap, each with a wrong slug and with no slug. All 40 addresses answered 308 to the official address. On Nov 22 the 6 redirect checks in the table answered 308 in 0.3 to 0.7 s.</p>
-      <p class="note">One note from Nov 8 (not seen again on Nov 15 or Nov 22): for about 10 minutes, the no-slug address of live products (for example <code>/ar/product/2545/</code>) answered 404 after 60 seconds, and in another test 308 after 30 seconds. Some minutes later, 12 of 12 no-slug tests in Arabic and English answered 308 in less than 1 second. A live product must never answer 404. If the server logs show slow product lookups at about 13:15 UTC on Nov 8, please check them.</p>
+      <p>On Nov 8 we also tested 20 random products from the sitemap, each with a wrong slug and with no slug. All 40 addresses answered 308 to the official address. On Nov 22 the 6 redirect checks in the table answered 308 in 0.3 to 0.7 s. On Dec 19 the no-slug address <code>/ar/product/2545/</code> answered 308 to the official address, not 404. We did not record the response time on Dec 19.</p>
+      <p class="note">One note from Nov 8 (not seen again on Nov 15, Nov 22, Nov 30 or Dec 19): for about 10 minutes, the no-slug address of live products (for example <code>/ar/product/2545/</code>) answered 404 after 60 seconds, and in another test 308 after 30 seconds. Some minutes later, 12 of 12 no-slug tests in Arabic and English answered 308 in less than 1 second. A live product must never answer 404. If the server logs show slow product lookups at about 13:15 UTC on Nov 8, please check them.</p>
 
       <h2 id="proof">Proof, Oct 11</h2>
       <p>On Oct 11 these addresses gave the wrong answers below:</p>
@@ -136,6 +136,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://renter.net/ar/product/99999999/
 
 curl -s https://renter.net/ar/product/2545/kamyra-kanwn-4000d/ | grep -o '&lt;link rel="canonical"[^&gt;]*&gt;'
 # expected: &lt;link rel="canonical" href="https://renter.net/ar/product/2545/kamyra-kanwn-4000d/"/&gt;</pre>
+      <p>Dec 19, 2026: all 4 checks gave the expected answer (308 to the official address, 404, 404, self canonical).</p>
       <p>If a missing product answers 200 instead of 404, the check now runs inside a Suspense boundary (<code>src/app/[locale]/loading.tsx</code> creates one). Move the check back to the top of the page, or into <code>src/proxy.ts</code>, as the Next.js text above says. Then tell Saiaf; TMD re-checks the sitemap and Search Console.</p>
 
       <p><a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a></p>
