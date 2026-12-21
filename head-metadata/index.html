@@ -72,6 +72,7 @@
       <div class="tablebox"><table class="board">
         <thead><tr><th>#</th><th>Issue</th><th>Status</th><th>Owner</th><th>Details</th></tr></thead>
                 <tbody>
+          <tr><td>19</td><td><a href="#i19">App Arabic text: sign-up and account screens (Dec 21)</a></td><td><span class="pill open">OPEN</span></td><td>Kim (app), Paulo (web)</td><td><a href="../app-arabic-copy/?v=dec21">ticket with screenshots and Arabic text</a></td></tr>
           <tr><td>17</td><td><a href="#i17">Merchant sign-up and lessor onboarding (Nov 9 plan)</a></td><td><span class="pill progress">LANDING DONE, SIGN-UP OPEN</span></td><td>Paulo, Kim; Saiaf (our lessor guide, sign-up test)</td><td><a href="../signup-ux/?v=dec19">sign-up UX</a> · <a href="https://tmd.sa/renter/lessor-landing/d1/2026-11-15/">landing mockup</a> · <a href="https://tmd.sa/renter/lessor-landing/d1/2026-11-15/popups.html">popup text</a></td></tr>
           <tr><td>15</td><td><a href="#i15">Found while writing blog articles (Oct 30): 15a, 15c, 15d open; 15b done</a></td><td><span class="pill open">3 OF 4 OPEN</span></td><td>Jan, Paulo; Mr. Mohamed (15d)</td><td><a href="#i15a">15a</a> · <a href="#i15b">15b</a> · <a href="#i15c">15c</a> · <a href="#i15d">15d</a> · <a href="../duplicate-listings/?v=dec19">duplicate sheet</a></td></tr>
           <tr><td>5</td><td><a href="#i5">Product schema: one field left, the main price</a></td><td><span class="pill done">PRICE FIXED ON ALL 62, 2 CHECKS LEFT</span></td><td>Dev team; Saiaf (checks)</td><td><a href="../product-schema/?v=dec19">ticket</a> · <a href="../price-fix-list/?v=dec19">price list</a></td></tr>
@@ -102,6 +103,16 @@
           <dt>Checked Dec 19</dt><dd><strong>Done.</strong> The live check passes both Done when checks: review pages point to their product page, and a missing product shows a 404. English review titles now use the English product name (fixed Dec 14). Nothing is left on this issue. <a href="../review-pages/?v=dec19">Ticket</a></dd>
           <dt>Fixed Dec 1</dt><dd>Paulo pushed the fix. Checked live: review pages point to their product page (1446, 1587, 203, Arabic and English), and a missing product shows a 404. Small item left: English review titles use the Arabic product name.</dd>
           <dt>Found Dec 1</dt><dd>Seen on product 1446, Arabic and English. Review pages are not in the sitemap (correct).</dd>
+        </dl>
+      </div>
+
+      <div class="issue" id="i19">
+        <h3>19 · App Arabic text: sign-up and account screens (Dec 21)</h3>
+        <div class="meta"><span class="pill open">OPEN</span><span>Owners: Kim (app), Paulo (web)</span><span><a href="../app-arabic-copy/?v=dec21">Ticket with screenshots and Arabic text</a></span></div>
+        <dl>
+          <dt>What is wrong</dt><dd>In the Android app 2.7.1 (121), the screen after the code shows the label "Start as" in English and the fake email «Loremipsum@gmail.com». The log out and delete account dialogs say «يلغي» and «يمسح» instead of «إلغاء» and «حذف الحساب». The app's Arabic file reads like a word-by-word machine translation.</dd>
+          <dt>Done when</dt><dd>The 21 app texts and the 6 website texts on the ticket show the new Arabic, on Android, iPhone and renter.net, and Ahmed confirms in #renter-seo. Kim sends the app's Arabic file so TMD can correct the rest.</dd>
+          <dt>Found Dec 21</dt><dd>Ahmed's sign-up test on Android, 4 screenshots. The website code has the correct words («إلغاء», «حذف الحساب», «ابدأ كـ»), except the English placeholders "Name" and "Email" on the «أكمل حسابك» form and the delete account warning.</dd>
         </dl>
       </div>
 

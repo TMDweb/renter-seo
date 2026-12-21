@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Renter · App Arabic text: sign-up and account screens</title>
+<link rel="stylesheet" href="../assets/ticket.css?v=5">
+<style>[lang="ar"],bdi{font-size:1.15em;line-height:1.7} td [lang="ar"]{font-size:1.2em} p bdi{white-space:nowrap} td span[dir="auto"]{display:inline-block;min-width:8em}</style>
+</head>
+<body>
+<div class="page">
+  <header class="doc-header">
+    <a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a>
+    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 21, 2026</p>
+  </header>
+  <div class="doc-body">
+      <h1>App Arabic text: sign-up and account screens</h1>
+      <div class="statusbar"><span class="pill open">OPEN</span><span class="txt"><strong>Dec 21, 2026:</strong> Ahmed signed up as a new lessor in the Android app, version 2.7.1 (121). The first screen after the code shows the label "Start as" in English and a fake email, and the log out and delete account dialogs say <bdi>«يلغي»</bdi> and <bdi>«يمسح»</bdi>. The app's Arabic file reads like a word-by-word machine translation. The website already has correct Arabic for most of these words. 21 texts in the app need a change (below), and 6 on the website.</span></div>
+
+      <div class="inshort">
+        <h2>In short</h2>
+        <dl>
+          <dt>What is wrong</dt><dd>English and broken Arabic on 3 app screens: complete your account (the screen where the person chooses renter or lessor), log out, and delete account. Example: the Cancel button says <bdi>«يلغي»</bdi> ("he cancels") and the red delete button says <bdi>«يمسح»</bdi> ("he wipes").</dd>
+          <dt>Why it matters</dt><dd>This is the first screen a merchant sees after the code, often right after our WhatsApp message. English and machine-made Arabic make the app look unfinished, and a delete button must say exactly what it does.</dd>
+          <dt>The fix</dt><dd>Replace each text with the Arabic in the tables below, in the app's Arabic file (and the English file where the English column changes). Then send TMD the app's full Arabic file, so we can correct the screens we did not see.</dd>
+          <dt>Owner</dt><dd>Kim (app). Paulo for the website part.</dd>
+          <dt>Done when</dt><dd>Every row below shows the new text in the app on Android and iPhone, and on the website. Ahmed tests the same screens again and confirms in #renter-seo.</dd>
+        </dl>
+      </div>
+
+      <h2 id="source">Where this comes from</h2>
+      <p>Ahmed tested the new sign-up on Dec 21, 2026, on his Android phone, and sent 4 screenshots to Saiaf. His words about the dialogs: <bdi>«يلغي اسمها إلغاء»</bdi> and <bdi>«هذا نفر مافي يتكلم عربي»</bdi>. We checked the website code the same day: the website's Arabic file says <bdi>«إلغاء»</bdi>, <bdi>«حذف الحساب»</bdi>, <bdi>«الجنس»</bdi> and <bdi>«ابدأ كـ»</bdi>, so these words are correct on the web and wrong only in the app. We did not test the iPhone app. If it uses the same Arabic file, it has the same problems.</p>
+
+<h2 id="s1">Screen 1: complete your account, right after the code</h2>
+<p>This is the first screen a new merchant sees after the code. It is where the person chooses renter or lessor (Dec 14 decision). The label of that choice is in English, the two options look almost the same, the email field shows fake data, and the button says <bdi>«حفظ التغييرات»</bdi> on a first sign-up. The title <bdi>«أكمل حسابك»</bdi> is also cut off at the top of the screen.</p>
+<figure class="shot"><a href="1-complete-account.webp"><img src="1-complete-account.webp" alt="The complete-your-account form in the app, with 6 numbered problems" style="max-width:360px;width:100%;height:auto;border:1px solid #ddd;border-radius:6px"></a><figcaption>Ahmed's phone, Android app 2.7.1 (121), Dec 21, 2026. The red numbers match the Box column below.</figcaption></figure>
+<p>This table lists the 10 texts to change on screen 1, with the new Arabic and English:</p>
+<div class="tablebox"><table>
+<thead><tr><th>Box</th><th>Where</th><th>Now</th><th>Change to</th><th>English</th><th>Why</th></tr></thead><tbody>
+<tr><td>1</td><td>Optional tag under the photo circle</td><td><span dir="auto">((اختياري))</span></td><td><strong><span dir="rtl" lang="ar">(اختياري)</span></strong></td><td>(Optional)</td><td>Double brackets are a bug; use one pair around web Common.optional.</td></tr>
+<tr><td>2</td><td>Name field label</td><td><span dir="auto">اسم</span></td><td><strong><span dir="rtl" lang="ar">الاسم</span></strong></td><td>Name</td><td>A bare indefinite noun reads as word-for-word translation; use the definite form like the other labels on this screen.</td></tr>
+<tr><td>2</td><td>Name field placeholder</td><td><span dir="auto">اسم</span></td><td><strong><span dir="rtl" lang="ar">اكتب اسمك</span></strong></td><td>Enter your name</td><td>The placeholder repeats the label; it should give a hint.</td></tr>
+<tr><td>3</td><td>Email field label</td><td><span dir="auto">بريد إلكتروني</span></td><td><strong><span dir="rtl" lang="ar">البريد الإلكتروني</span></strong></td><td>Email</td><td>A label takes the definite article; same as web Common.email.</td></tr>
+<tr><td>3</td><td>Email field placeholder</td><td><span dir="auto">Loremipsum@gmail.com</span></td><td><strong><span dir="ltr" lang="ar">name@example.com</span></strong></td><td>name@example.com</td><td>Lorem ipsum on a real Gmail domain is fake data; use the reserved example domain, left-to-right.</td></tr>
+<tr><td>4</td><td>Gender field label</td><td><span dir="auto">جنس</span></td><td><strong><span dir="rtl" lang="ar">الجنس</span></strong></td><td>Gender</td><td>A label takes the definite article; same as web Common.gender.</td></tr>
+<tr><td>5</td><td>Account type label above the two choices</td><td><span dir="auto">Start as</span></td><td><strong><span dir="rtl" lang="ar">كيف ستستخدم رينتر؟</span></strong></td><td>How will you use Renter?</td><td>English leaked into the Arabic file; a direct question tells the merchant this choice sets the account type, and <bdi>«ابدأ كـ»</bdi> alone reads as broken text.</td></tr>
+<tr><td>5</td><td>Account type option 1 (selected by default)</td><td><span dir="auto">المستأجر</span></td><td><strong><span dir="rtl" lang="ar">استئجار أغراض</span></strong></td><td>Rent items</td><td><bdi>«المستأجر»</bdi> and <bdi>«المؤجر»</bdi> look almost the same; naming the action makes the choice clear at a glance.</td></tr>
+<tr><td>5</td><td>Account type option 2</td><td><span dir="auto">المؤجر</span></td><td><strong><span dir="rtl" lang="ar">عرض أغراضي للإيجار</span></strong></td><td>List my items for rent</td><td>Uses the words the merchant already saw on the website (<bdi>«اعرض أغراضك للإيجار»</bdi>), and it does not look like option 1.</td></tr>
+<tr><td>6</td><td>Save button at the bottom</td><td><span dir="auto">حفظ التغييرات</span></td><td><strong><span dir="rtl" lang="ar">حفظ ومتابعة</span></strong></td><td>Save and continue</td><td>On first sign-up there are no changes to save; reuse web Common.save_and_continue.</td></tr>
+</tbody></table></div>
+<p>No change on this screen: <bdi lang="ar">أكمل حسابك</bdi> · <bdi lang="ar">بضع معلومات بسيطة لإتمام حسابك</bdi> · <bdi lang="ar">أضف صورة</bdi> · <bdi lang="ar">ذكر</bdi> · <bdi lang="ar">أنثى</bdi>.</p>
+<h2 id="s2">Screen 2: lessor welcome popup</h2>
+<p>This popup is correct. Its text is TMD's approved guide text from Nov 15, the same as on the website. No change.</p>
+<figure class="shot"><a href="2-lessor-welcome.webp"><img src="2-lessor-welcome.webp" alt="The lessor welcome popup in the app, marked OK" style="max-width:360px;width:100%;height:auto;border:1px solid #ddd;border-radius:6px"></a><figcaption>Ahmed's phone, Android app 2.7.1 (121), Dec 21, 2026. Green: correct, no change.</figcaption></figure>
+<h2 id="s3">Screen 3: account tab and log out</h2>
+<p>Ahmed circled the Cancel button: <bdi>«يلغي»</bdi> means "he cancels". The account tab has 4 more lines to fix.</p>
+<figure class="shot"><a href="3-logout.webp"><img src="3-logout.webp" alt="The log out dialog and the account tab in the app, with 5 numbered problems" style="max-width:360px;width:100%;height:auto;border:1px solid #ddd;border-radius:6px"></a><figcaption>Ahmed's phone, Android app 2.7.1 (121), Dec 21, 2026. The red numbers match the Box column below.</figcaption></figure>
+<p>This table lists the 5 texts to change on screen 3, with the new Arabic and English:</p>
+<div class="tablebox"><table>
+<thead><tr><th>Box</th><th>Where</th><th>Now</th><th>Change to</th><th>English</th><th>Why</th></tr></thead><tbody>
+<tr><td>1</td><td>Logout dialog cancel button</td><td><span dir="auto">يلغي</span></td><td><strong><span dir="rtl" lang="ar">إلغاء</span></strong></td><td>Cancel</td><td><bdi>«يلغي»</bdi> is a present-tense verb (&#x27;he cancels&#x27;), the error Ahmed flagged; use the noun, same as web Common.cancel.</td></tr>
+<tr><td>2</td><td>Logout dialog body</td><td><span dir="auto">هل أنت متأكد أنك تريد تسجيل الخروج من حسابك؟</span></td><td><strong><span dir="rtl" lang="ar">هل تريد تسجيل الخروج من حسابك؟</span></strong></td><td>Do you want to log out of your account?</td><td><bdi>«متأكد أنك تريد»</bdi> is a literal copy of &#x27;Are you sure you want&#x27;; the short question reads naturally.</td></tr>
+<tr><td>3</td><td>Language row in the account tab</td><td><span dir="auto">لغة</span></td><td><strong><span dir="rtl" lang="ar">اللغة</span></strong></td><td>Language</td><td>A settings label takes the definite article; same as web Common.language.</td></tr>
+<tr><td>4</td><td>Version line in the account tab</td><td><span dir="auto">إصدار 2.7.1 (121)</span></td><td><strong><span dir="rtl" lang="ar">الإصدار 2.7.1 (121)</span></strong></td><td>Version 2.7.1 (121)</td><td>Add the definite article; same as web Common.version.</td></tr>
+<tr><td>5</td><td>Switch-role button in the account tab</td><td><span dir="auto">التحويل إلى مستأجر</span></td><td><strong><span dir="rtl" lang="ar">التبديل إلى المستأجر</span></strong></td><td>Switch to renter</td><td><bdi>«التحويل»</bdi> suggests a money transfer in this app; use the web pair <bdi>«التبديل إلى المؤجر»</bdi> in both directions.</td></tr>
+</tbody></table></div>
+<p>No change on this screen: <bdi lang="ar">تسجيل الخروج</bdi> · <bdi lang="ar">تسجيل الخروج</bdi> · <bdi lang="ar">المظهر</bdi> · <bdi lang="ar">الحساب</bdi> · <bdi lang="ar">المحادثات</bdi> · <bdi lang="ar">نشر</bdi> · <bdi lang="ar">العناصر</bdi> · <bdi lang="ar">الإيجارات</bdi>.</p>
+<h2 id="s4">Screen 4: delete account</h2>
+<p>Ahmed circled the dialog buttons: the red button says <bdi>«يمسح»</bdi> ("he wipes") and Cancel says <bdi>«يلغي»</bdi>. The warning text above has a grammar error (the same one is on the website).</p>
+<figure class="shot"><a href="4-delete-account.webp"><img src="4-delete-account.webp" alt="The delete account page and dialog in the app, with 5 numbered problems" style="max-width:360px;width:100%;height:auto;border:1px solid #ddd;border-radius:6px"></a><figcaption>Ahmed's phone, Android app 2.7.1 (121), Dec 21, 2026. The red numbers match the Box column below.</figcaption></figure>
+<p>This table lists the 6 texts to change on screen 4, with the new Arabic and English:</p>
+<div class="tablebox"><table>
+<thead><tr><th>Box</th><th>Where</th><th>Now</th><th>Change to</th><th>English</th><th>Why</th></tr></thead><tbody>
+<tr><td>1</td><td>Delete account page warning text</td><td><span dir="auto">حذف حسابك إجراءٌ دائمًا. بمجرد الحذف، لن تتمكن من استعادة بياناتك أو سجلك.</span></td><td><strong><span dir="rtl" lang="ar">حذف حسابك إجراء نهائي. بعد الحذف، لن تتمكن من استعادة بياناتك أو سجلك.</span></strong></td><td>Deleting your account is permanent. After deletion, you can&#x27;t recover your data or history.</td><td><bdi>«دائمًا»</bdi> is an adverb where an adjective is needed; <bdi>«نهائي»</bdi> is the natural word and matches the dialog.</td></tr>
+<tr><td>2</td><td>Delete confirmation dialog red button</td><td><span dir="auto">يمسح</span></td><td><strong><span dir="rtl" lang="ar">حذف الحساب</span></strong></td><td>Delete account</td><td><bdi>«يمسح»</bdi> means &#x27;he wipes&#x27;; a red destructive button names the exact action.</td></tr>
+<tr><td>3</td><td>Delete account page cancel button</td><td><span dir="auto">يلغي</span></td><td><strong><span dir="rtl" lang="ar">إلغاء</span></strong></td><td>Cancel</td><td>Use the noun, not the present-tense verb; same as web Common.cancel.</td></tr>
+<tr><td>3</td><td>Delete confirmation dialog cancel button</td><td><span dir="auto">يلغي</span></td><td><strong><span dir="rtl" lang="ar">إلغاء</span></strong></td><td>Cancel</td><td>Use the noun; same as web Common.cancel.</td></tr>
+<tr><td>4</td><td>Delete confirmation dialog title</td><td><span dir="auto">هل أنت متأكد أنك تريد حذف حسابك؟</span></td><td><strong><span dir="rtl" lang="ar">هل تريد حذف حسابك نهائيًا؟</span></strong></td><td>Do you want to delete your account permanently?</td><td>Literal &#x27;Are you sure&#x27; phrasing; the short question states what is at stake.</td></tr>
+<tr><td>5</td><td>Delete confirmation dialog body</td><td><span dir="auto">هذا الإجراء نهائي. سيتم حذف ملفك الشخصي وسجل الإيجارات وجميع المعلومات الأخرى بشكل دائم ولن يمكن استعادتها</span></td><td><strong><span dir="rtl" lang="ar">لا يمكن التراجع عن هذا الإجراء. سيُحذف ملفك الشخصي وسجل إيجاراتك وكل معلوماتك الأخرى، ولن تتمكن من استعادتها.</span></strong></td><td>This action can&#x27;t be undone. Your profile, your rental history and all your other information will be deleted, and you can&#x27;t recover them.</td><td><bdi>«سيتم حذف... بشكل دائم ولن يمكن»</bdi> is translated phrasing, the title already says permanent, and the full stop is missing.</td></tr>
+</tbody></table></div>
+<p>No change on this screen: <bdi lang="ar">حذف الحساب</bdi> · <bdi lang="ar">حذف الحساب</bdi>.</p>
+
+      <h2 id="web">Website: the same screens (Paulo)</h2>
+      <p>On renter.net, the Arabic <bdi>«أكمل حسابك»</bdi> form has the placeholders "Name" and "Email" written in English in the code (<code>placeholder:"Name"</code> and <code>placeholder:"Email"</code>, checked in the live code on Dec 21). We first reported the English placeholder on Nov 8 on the <a href="../signup-ux/">sign-up UX ticket</a>, screenshot 3. The delete account warning on the web has the same grammar error as the app. This table lists the 6 website texts. The keys in brackets are the website's Arabic file:</p>
+<div class="tablebox"><table>
+<thead><tr><th>Where</th><th>Now</th><th>Change to</th><th>English</th><th>Why</th></tr></thead><tbody>
+<tr><td>Name field placeholder on the Arabic profile form</td><td><span dir="auto">Name</span></td><td><strong><span dir="rtl" lang="ar">اكتب اسمك</span></strong></td><td>Enter your name</td><td>Hard-coded English on the Arabic site; move it into the dictionary with the same hint as the app.</td></tr>
+<tr><td>Email field placeholder on the Arabic profile form</td><td><span dir="auto">Email</span></td><td><strong><span dir="ltr" lang="ar">name@example.com</span></strong></td><td>name@example.com</td><td>Hard-coded English; use the same left-to-right example as the app.</td></tr>
+<tr><td>Account type label on Complete your account (Header.start_as)</td><td><span dir="auto">ابدأ كـ</span></td><td><strong><span dir="rtl" lang="ar">كيف ستستخدم رينتر؟</span></strong></td><td>How will you use Renter?</td><td>The dangling <bdi>«كـ»</bdi> reads as broken text; use the same label as the app.</td></tr>
+<tr><td>Account type options on Complete your account (now Common.lessee / Common.lessor)</td><td><span dir="auto">مستأجر / المؤجر</span></td><td><strong><span dir="rtl" lang="ar">استئجار أغراض / عرض أغراضي للإيجار</span></strong></td><td>Rent items / List my items for rent</td><td>One option has <bdi>«ال»</bdi> and the other does not, and the words look alike; add two new keys for this form, same as the app, and leave Common.lessee and Common.lessor for other pages.</td></tr>
+<tr><td>Delete account warning (Common.deleting_your_account_is_permanent)</td><td><span dir="auto">حذف حسابك إجراءً دائمًا. بمجرد الحذف، لن تتمكن من استعادة بياناتك أو سجلك.</span></td><td><strong><span dir="rtl" lang="ar">حذف حسابك إجراء نهائي. بعد الحذف، لن تتمكن من استعادة بياناتك أو سجلك.</span></strong></td><td>Deleting your account is permanent. After deletion, you can&#x27;t recover your data or history.</td><td>Two grammar errors: <bdi>«إجراءً»</bdi> must be nominative and <bdi>«دائمًا»</bdi> is an adverb; fix it to match the app.</td></tr>
+<tr><td>Logout label (Header.logout)</td><td><span dir="auto">تسجيل خروج</span></td><td><strong><span dir="rtl" lang="ar">تسجيل الخروج</span></strong></td><td>Log out</td><td>The standard form takes the definite article, and the app already says <bdi>«تسجيل الخروج»</bdi>.</td></tr>
+</tbody></table></div>
+      <p>Use the same label and options in the app and on the website, so a merchant sees one wording everywhere.</p>
+
+      <h2 id="file">The rest of the app's Arabic file</h2>
+      <p>We saw only 4 screens. The errors are the kind a machine makes when it translates one word at a time, so other screens probably have them too. Please post the app's Arabic strings file (for example <code>ar.json</code> or <code>strings.xml</code>) in #renter-seo. TMD returns it with every wrong line corrected, in the same format.</p>
+
+      <h2 id="done">Done when</h2>
+      <p>Ahmed signs up again with a new number, in Arabic, on Android and on iPhone, and opens log out and delete account (without confirming the delete). Every "Change to" text above shows. On renter.net, the <bdi>«أكمل حسابك»</bdi> form shows <bdi>«اكتب اسمك»</bdi> and <span dir="ltr">name@example.com</span>. Then Ahmed confirms in #renter-seo, and TMD marks this ticket done.</p>
+
+      <p><a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a></p>
+  </div>
+</div>
+</body>
+</html>
