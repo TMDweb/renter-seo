@@ -95,7 +95,8 @@
       <p>Use the same label and options in the app and on the website, so a merchant sees one wording everywhere.</p>
 
       <h2 id="file">The rest of the app's Arabic file</h2>
-      <p>We saw only 4 screens. The errors are the kind a machine makes when it translates one word at a time, so other screens probably have them too. Please post the app's Arabic strings file (for example <code>ar.json</code> or <code>strings.xml</code>) in #renter-seo. TMD returns it with every wrong line corrected, in the same format.</p>
+      <p>We saw only 4 screens, so we asked for the app's full Arabic file. Kim posted <code>locale_arabic.dart</code> and <code>locale_english.dart</code> in #renter-seo on Dec 22, 2026. TMD read every line on Dec 24: 154 lines need a change, and 4 keys are missing or misspelled. The shared keys <code>cancel</code> and <code>delete</code> still say <bdi>«يلغي»</bdi> and <bdi>«يمسح»</bdi>, so please fix the shared keys and do not add one copy per screen.</p>
+      <p><a href="full-file/">All corrections, line by line</a> · <a href="full-file/locale_arabic_fixes.dart" download>locale_arabic_fixes.dart</a> (only the keys that change, in the same Dart format)</p>
 
       <h2 id="done">Done when</h2>
       <p>Ahmed signs up again with a new number, in Arabic, on Android and on iPhone, and opens log out and delete account (without confirming the delete). Every "Change to" text above shows. On renter.net, the <bdi>«أكمل حسابك»</bdi> form shows <bdi>«اكتب اسمك»</bdi> and <span dir="ltr">name@example.com</span>. Then Ahmed confirms in #renter-seo, and TMD marks this ticket done.</p>
