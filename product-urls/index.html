@@ -11,11 +11,11 @@
 <div class="page">
   <header class="doc-header">
     <a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a>
-    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 19, 2026</p>
+    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 27, 2026</p>
   </header>
   <div class="doc-body">
       <h1>Product addresses: one official address per product, and "not found" for deleted products</h1>
-      <div class="statusbar"><span class="pill done">DONE</span><span class="txt">Checked live Dec 19, 2026: all 4 checks below still pass, in Arabic and English. Nothing changed for the worse since Nov 30. A wrong slug or no slug answers 308 to the official address, for example <a href="https://renter.net/ar/product/2545/4000d/">/ar/product/2545/4000d/</a> and <a href="https://renter.net/en/product/2893/">/en/product/2893/</a>. Deleted and unknown products answer 404. We crawled all 1,595 Arabic and all 1,595 English products in the sitemap: each answers 200 and is indexable, with a self canonical, correct hreflang (ar, en, x-default) and a Product JSON-LD that uses the official address. The two sitemaps list the same 1,595 products, 124 more than on Nov 30 (1,471).</span></div>
+      <div class="statusbar"><span class="pill done">DONE</span><span class="txt"><strong>Dec 27, 2026, checked live:</strong> the checks still pass. No slug (<a href="https://renter.net/ar/product/2545/">/ar/product/2545/</a>) and a wrong slug (<a href="https://renter.net/ar/product/2893/anything-wrong/">/ar/product/2893/anything-wrong/</a>) answer 308 to the official address. A deleted product (2894) and an unknown product answer 404. The sitemap now lists 1,630 products per language (1,595 on Dec 19). We read all 1,630 Arabic products and 207 of the 1,630 English ones, one page at a time. All answer 200, are indexable and have a self canonical.</span></div>
 
       <div class="inshort">
         <h2>In short</h2>
@@ -25,7 +25,7 @@
           <dt>Why it matters</dt><dd>(1) Google can index several copies of one product and split its ranking between them. It already indexes two addresses for 11 products, for example <code>/ar/product/1662/120/</code>. (2) Google still lists deleted products as indexed (for example <code>/ar/product/2797/</code>, last crawled Sep 5). A searcher who clicks one lands on the home page with no explanation. Google calls a missing page that does not answer "not found" a soft 404, and the sitemap keeps sending Google to 99 dead addresses.</dd>
           <dt>The fix</dt><dd>In the product page code: a product that does not exist answers 404 ("not found"). An address with any slug other than the official one moves permanently (308) to the official address. The canonical tag is built from the product data, never from the address that was typed. The sitemap lists live products only.</dd>
           <dt>Owner</dt><dd>Dev team. The sitemap change goes to whoever builds <code>/sitemap/ar/products.xml</code>.</dd>
-          <dt>Done when</dt><dd>The 4 checks at the end of this page give the expected answers. Met: all 4 passed live on Dec 19, 2026.</dd>
+          <dt>Done when</dt><dd>The 4 checks at the end of this page give the expected answers. Met: all 4 passed live on Dec 19 and again on Dec 27, 2026.</dd>
         </dl>
       </div>
 
@@ -136,7 +136,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://renter.net/ar/product/99999999/
 
 curl -s https://renter.net/ar/product/2545/kamyra-kanwn-4000d/ | grep -o '&lt;link rel="canonical"[^&gt;]*&gt;'
 # expected: &lt;link rel="canonical" href="https://renter.net/ar/product/2545/kamyra-kanwn-4000d/"/&gt;</pre>
-      <p>Dec 19, 2026: all 4 checks gave the expected answer (308 to the official address, 404, 404, self canonical).</p>
+      <p>Dec 27 and Dec 19, 2026: all 4 checks gave the expected answer (308 to the official address, 404, 404, self canonical).</p>
       <p>If a missing product answers 200 instead of 404, the check now runs inside a Suspense boundary (<code>src/app/[locale]/loading.tsx</code> creates one). Move the check back to the top of the page, or into <code>src/proxy.ts</code>, as the Next.js text above says. Then tell Saiaf; TMD re-checks the sitemap and Search Console.</p>
 
       <p><a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a></p>

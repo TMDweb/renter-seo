@@ -11,11 +11,11 @@
 <div class="page">
   <header class="doc-header">
     <a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a>
-    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 19, 2026</p>
+    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 27, 2026</p>
   </header>
   <div class="doc-body">
       <h1>Review pages need a canonical</h1>
-      <div class="statusbar"><span class="pill done">DONE</span><span class="txt">Dec 19, 2026 live check: both "Done when" checks pass, and the small English title item is fixed. English review pages now use the English product name, for example "Wireless microphone reviews". Paulo fixed the canonical and the 404 on Dec 1. The English title was fixed by Dec 14. Nothing is left on this ticket.</span></div>
+      <div class="statusbar"><span class="pill done">DONE</span><span class="txt"><strong>Dec 27, 2026, checked live:</strong> both "Done when" checks still pass on product 1446. The <a href="https://renter.net/ar/product/1446/maykrwfwn-laslky/reviews/">review page</a> has a canonical to its product page in Arabic and English, a wrong slug answers 308, and a missing product answers 404. The English title says "Wireless microphone reviews". No review page is in the sitemap. Nothing is left on this ticket.</span></div>
 
       <div class="inshort">
         <h2>In short</h2>
@@ -24,7 +24,7 @@
           <dt>Why it matters</dt><dd>Google can index it as a thin copy of the product. Then the product competes with its own review page.</dd>
           <dt>Fix</dt><dd>Keep the page. Add a canonical that points to the product page. Show a 404 when the product does not exist.</dd>
           <dt>Owner</dt><dd>Paulo and Jan.</dd>
-          <dt>Done when</dt><dd>The 2 checks at the bottom of this page pass. Both pass on Dec 19, 2026.</dd>
+          <dt>Done when</dt><dd>The 2 checks at the bottom of this page pass. Both pass on Dec 27, 2026.</dd>
         </dl>
       </div>
 
@@ -89,7 +89,7 @@ if (!product) notFound();</pre>
       <p>2. A product that does not exist shows a 404:</p>
 <pre>curl -s -o /dev/null -w "%{http_code}\n" https://renter.net/ar/product/999999/xxx/reviews/</pre>
       <p>Expected: <code>404</code></p>
-      <p>Dec 19, 2026: both checks pass. The canonical is the expected address, and the missing product answers 404 in Arabic and English.</p>
+      <p>Dec 27 and Dec 19, 2026: both checks pass. The canonical is the expected address, and the missing product answers 404 in Arabic and English.</p>
 
       <p><a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a></p>
   </div>

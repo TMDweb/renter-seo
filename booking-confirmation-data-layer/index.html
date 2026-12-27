@@ -11,12 +11,12 @@
 <div class="page">
   <header class="doc-header">
     <a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a>
-    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 19, 2026</p>
+    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 27, 2026</p>
   </header>
   <div class="doc-body">
 
     <h1>Developer action: expose confirmed bookings to GTM</h1>
-      <div class="statusbar"><span class="pill progress">3 EVENTS LIVE, 6 OPEN</span><span class="txt"><strong>Dec 19, 2026, checked live:</strong> the live <a href="https://www.googletagmanager.com/gtm.js?id=GTM-WXTFBJCJ">Tag Manager container</a> is now version 23 (22 on Dec 6). It still sends to GA4 <code>G-F246ZT78HF</code>. It still has the <code>sign_up</code>, <code>lessor_activated</code> and <code>listing_published</code> triggers with <code>account_type</code>, <code>is_first_listing</code> and <code>has_iban</code>, and the <code>booking_confirmed</code> trigger. The Arabic and English home pages and the lessor page still load <code>GTM-WXTFBJCJ</code>. The lessor page still uses the <code>start_as</code> cookie. <code>/getstarted/</code> now answers 301 to <code>/ar/get-started/lessor/</code>. Not checked today: GA4 itself, the live site code for the Dec 3 fixes, and any real-account test. Open: the booking event in GA4 and the old payment-page trigger (Saiaf), the old-renter switch test and the listing tests (TMD), the export (Paulo), the app events (Kim).</span></div>
+      <div class="statusbar"><span class="pill progress">BOOKINGS IN GA4, TESTS OPEN</span><span class="txt"><strong>Dec 27, 2026, checked live:</strong> real bookings now reach Google Analytics. GA4, read Dec 20 for the last 28 days: 5 <code>verified_conversion</code>, 95 <code>sign_up</code>, 38 <code>lessor_activated</code> and 1 <code>listing_published</code>. The live <a href="https://www.googletagmanager.com/gtm.js?id=GTM-WXTFBJCJ">Tag Manager container</a> is now version 24 (23 on Dec 19) and still carries all 4 events. A rule for the old payment page is still in the container text, so its removal is still open (Saiaf). Still open: the switch test and the listing tests with a real account (TMD), the export from Nov 1 (Paulo), and the app events (Kim). GA4 itself was not read today.</span></div>
     <p class="muted">Dec 6, checked in the live site code: Paulo fixed both values on Dec 3. Nothing is left for Paulo in the site code. GTM version 22 sent the 3 events to GA4, confirmed in GA4 Dec 3 to 6.</p>
 
     <h2 id="dec3">Dec 3: 2 values fixed</h2>
@@ -63,7 +63,8 @@ source: isNewAccount ? "signup" : "switch"
     <h2>Booking event</h2>
       <div class="statusbar"><span class="pill progress">OPEN: GA4 CHECK (SAIAF)</span><span class="txt"><strong>Checked Dec 19, 2026:</strong> nothing left to build. The live <a href="https://www.googletagmanager.com/gtm.js?id=GTM-WXTFBJCJ">Tag Manager container</a> is now version 23 and still has the <code>booking_confirmed</code> trigger. It sends the GA4 event <code>verified_conversion</code> with <code>transaction_id</code>, <code>value</code> and <code>currency</code>. <code>/ar/payment/</code> and <code>/en/payment/</code> still answer 307 to the home page. The sitemaps have no payment, booking or checkout page (3,444 URLs, all 200, none redirect). Not checked today: the GA4 event list and the site push (it needs a login and a real booking). Last GA4 read, Nov 22: no <code>verified_conversion</code> in the last 28 days. Nov 22 meeting: Saiaf fixes the booking event in GA4. This is still open on Dec 19. <a href="#lessor-tracking">Part 2</a>: the lessor export and 3 new events, asked on Nov 25.</span></div>
     <p class="muted">The <code>/ar/payment/</code> trigger is still invalid, because that URL is not a real page (on Nov 22 it answers 307 to the home page). Checked Nov 22 in the GTM workspace: version 21 still has the trigger "PV - Booking Confirmed Payment Page" (Page Path matches <code>^/(ar|en)/payment/?$</code>) on 1 tag. Because that URL redirects to the home page, this trigger never fires. The <code>booking_confirmed</code> custom event trigger is the one that counts.</p>
-    <p class="muted">Dec 19: the container text has no plain match for <code>^/(ar|en)/payment/?$</code>, but the word "payment" shows 4 times. So the removal of this trigger is not confirmed. Check it in the GTM workspace. The Arabic and English home page HTML holds the text <code>booking_confirmed</code> once. A plain fetch cannot show if that is a push or only code text. Check a home page load in GTM preview.</p>
+    <p class="muted">Dec 27: version 24 has a rule that ends in <code>payment/?$</code>, so an old payment page rule is still in the container. <code>/ar/payment/</code> and <code>/en/payment/</code> still answer 307 to the home page. Check it in the GTM workspace.</p>
+      <p class="muted">Dec 19: the container text has no plain match for <code>^/(ar|en)/payment/?$</code>, but the word "payment" shows 4 times. So the removal of this trigger is not confirmed. Check it in the GTM workspace. The Arabic and English home page HTML holds the text <code>booking_confirmed</code> once. A plain fetch cannot show if that is a push or only code text. Check a home page load in GTM preview.</p>
 
     <div class="rule">
       Push this event only after the backend confirms a successful booking/payment.
@@ -93,7 +94,7 @@ window.dataLayer.push({
       <li>Failed test: zero events.</li>
       <li>Refresh/back: no duplicate event.</li>
     </ul>
-    <p class="muted">Status Dec 19: none of these 3 tests has a recorded result. Next step: one real paid booking, then find its <code>verified_conversion</code> in GA4 with its booking number.</p>
+    <p class="muted">Status Dec 27: GA4 received 5 <code>verified_conversion</code> events in the 28 days to Dec 20, so the booking event works. Matching one of them to its booking number has no recorded result. Status Dec 19: none of these 3 tests has a recorded result. Next step: one real paid booking, then find its <code>verified_conversion</code> in GA4 with its booking number.</p>
 
     <h2 id="lessor-tracking">Part 2: lessor sign-ups and first listings (asked Nov 25)</h2>
     <p>Saiaf asked Paulo and Kim for this in Slack #renter-seo on Nov 25. It has two parts: a one-time export, and 3 new events on the site and in the apps.</p>
