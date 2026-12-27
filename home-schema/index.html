@@ -11,18 +11,18 @@
 <div class="page">
   <header class="doc-header">
     <a class="backbtn" href="../head-metadata/">&#8592; Back to the dev board</a>
-    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 19, 2026</p>
+    <p class="kicker">Renter × TMD · Dev ticket · checked live Dec 27, 2026</p>
   </header>
   <div class="doc-body">
       <h1>Home page: correct the product list block</h1>
-      <div class="statusbar"><span class="pill done">DONE, H1 STILL HIDDEN</span><span class="txt">Checked live Dec 19, 2026: still correct after the Dec 11 release (new home hero) and the Dec 16 top menu. <a href="https://renter.net/ar/">/ar/</a> and <a href="https://renter.net/en/">/en/</a> each print Organization, WebSite, CollectionPage and ItemList once, and 32 list entries for 32 product card links. The list starts at position 1, no entry uses <code>item</code>, and its name equals the H1. One item is still open outside the 5 rules: the home page H1 is still hidden (<code>&lt;h1 class="hidden"&gt;</code>) on both pages. This is front-end work.</span></div>
+      <div class="statusbar"><span class="pill done">DONE, H1 STILL HIDDEN</span><span class="txt"><strong>Dec 27, 2026, checked live:</strong> <a href="https://renter.net/ar/">/ar/</a> and <a href="https://renter.net/en/">/en/</a> each print Organization, WebSite, and one CollectionPage with a list of 32 entries from position 1. One item is still open outside the 5 rules: the home page H1 is still hidden (<code>&lt;h1 class="hidden"&gt;</code>) on both pages, and on staging too (Paulo).</span></div>
 
       <div class="inshort">
         <h2>In short</h2>
         <dl>
           <dt>Done so far</dt><dd>Part A is live since Sep 29: the Organization and WebSite block is back on <code>/ar/</code> and <code>/en/</code>, as specified below. Keep it. Part B is live on production since Nov 4. Checked again Dec 19: both parts still pass.</dd>
           <dt>What was wrong</dt><dd>Until Nov 4 the product list block (CollectionPage) on both home pages had 5 errors: no name, an address with a double slash, printed twice, the wrong link field, and positions that started at 3. It listed 12 of the 32 products on the page. All 5 are fixed.</dd>
-          <dt>What is left</dt><dd>The home page H1 is hidden with <code>class="hidden"</code>. Make it visible, as on product and category pages. Still hidden on Dec 19, also with the new hero from Dec 11.</dd>
+          <dt>What is left</dt><dd>The home page H1 is hidden with <code>class="hidden"</code>. Make it visible, as on product and category pages. Still hidden on Dec 27, also with the new hero from Dec 11.</dd>
           <dt>Why it matters</dt><dd>A list with errors can be misread or ignored by Google. The same list template is used on the 194 category pages, so one fix corrects all of them.</dd>
           <dt>The fix</dt><dd>Part B: correct the product list with the 5 rules below, using the shared <code>collectionPageLd</code> function. Part A below is kept as the reference for the live identity block.</dd>
           <dt>Owner</dt><dd>Dev team. Paulo and Jan decide who takes it.</dd>
